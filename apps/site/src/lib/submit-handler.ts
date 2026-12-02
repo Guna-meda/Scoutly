@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { hashKey, SlidingWindow } from './rate-limit';
 import { getStore, type SignupRecord } from './waitlist-store';
 
-export const CONSENT_VERSION = '2026-11-v1';
+export const CONSENT_VERSION = '2026-12-v1';
 
 const base = {
   email: z.string().trim().toLowerCase().email().max(254),

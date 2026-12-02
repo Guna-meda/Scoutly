@@ -9,7 +9,7 @@ export type SignupRecord = {
   at: string;
 };
 
-/** Where submissions go. Swap the implementation once hosting is chosen. */
+/** Where submissions go. Chosen by WAITLIST_STORE (see storeFromEnv). */
 export interface WaitlistStore {
   add(record: SignupRecord): Promise<void>;
 }
@@ -24,9 +24,44 @@ export class FileStore implements WaitlistStore {
   }
 }
 
+/**
+ * Production store: POSTs each record as JSON to WAITLIST_WEBHOOK_URL (a Google Apps Script web app
+ * that appends to a Sheet, see docs/site/WAITLIST_SETUP.md). The optional secret travels in the body
+ * because Apps Script cannot read request headers. Any non-2xx answer, any reply other than "ok", or a timeout throws, so the
+ * visitor sees an error instead of a signup being lost.
+ */
+export class WebhookStore implements WaitlistStore {
+  constructor(
+    private readonly url: string,
+    private readonly secret = '',
+  ) {}
+  async add(record: SignupRecord): Promise<void> {
+    const res = await fetch(this.url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...record, secret: this.secret }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) throw new Error(`webhook ${res.status}`);
+    // Apps Script answers 200 even for its own errors, so the receiver must reply with the text "ok".
+    if ((await res.text()).trim().toLowerCase() !== 'ok') throw new Error('webhook refused');
+  }
+}
+
+/** Picks the store from env. Throws in production when nothing durable is configured. */
+export function storeFromEnv(env: Record<string, string | undefined>): WaitlistStore {
+  const kind = env.WAITLIST_STORE;
+  if (kind === 'webhook') {
+    if (!env.WAITLIST_WEBHOOK_URL) throw new Error('WAITLIST_WEBHOOK_URL is not set');
+    return new WebhookStore(env.WAITLIST_WEBHOOK_URL, env.WAITLIST_WEBHOOK_SECRET);
+  }
+  if (kind === 'file' || (!kind && env.NODE_ENV !== 'production')) return new FileStore();
+  throw new Error('WAITLIST_STORE is not configured');
+}
+
 let store: WaitlistStore | undefined;
 export function getStore(): WaitlistStore {
-  store ??= new FileStore();
+  store ??= storeFromEnv(process.env);
   return store;
 }
 export function setStoreForTests(s: WaitlistStore | undefined) {

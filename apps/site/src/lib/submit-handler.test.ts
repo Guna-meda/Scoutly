@@ -52,3 +52,15 @@ describe('waitlist handler', () => {
     expect(codes).toContain(429);
   });
 });
+
+describe('when the store is down or missing', () => {
+  it('returns 500, not success', async () => {
+    setStoreForTests({
+      add: async () => {
+        throw new Error('down');
+      },
+    });
+    const r = await handleSubmit(req({ email: 'z@b.co', consent: true }), 'waitlist');
+    expect(r.status).toBe(500);
+  });
+});
