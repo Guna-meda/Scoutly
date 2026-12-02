@@ -144,7 +144,7 @@ export const privacy: LegalDoc = {
       bullets: [
         'To find startups that fit you and to draft emails you approve.',
         'To keep follow-ups on the right thread and stop them when they should stop.',
-        'To email you about launch and early access, only if you joined the waitlist.',
+        'To email you about launch, early access, free trials and member benefits, only if you joined the waitlist.',
       ],
     },
     {

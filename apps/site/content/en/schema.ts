@@ -1,7 +1,6 @@
 import { z } from 'zod';
 
 export const placeholderKeys = [
-  'whatsapp_number',
   'legal_entity',
   'grievance_officer',
   'deletion_sla',
@@ -31,6 +30,8 @@ export const globalSchema = z.object({
   siteName: nonEmpty,
   homeLinkLabel: nonEmpty,
   primaryButton: nonEmpty,
+  /** Where every try-the-product button goes: the waitlist form. */
+  ctaHref: nonEmpty,
   secondaryButton: nonEmpty,
   nav: z.object({
     howItWorks: nonEmpty,
@@ -111,7 +112,6 @@ export const flagsSchema = z.object({
 export type Flags = z.infer<typeof flagsSchema>;
 
 export const placeholdersSchema = z.object({
-  whatsapp_number: nonEmpty,
   legal_entity: nonEmpty,
   grievance_officer: nonEmpty,
   deletion_sla: nonEmpty,

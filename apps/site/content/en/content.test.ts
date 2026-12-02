@@ -16,7 +16,7 @@ import {
 
 describe('content', () => {
   it('ph() returns the marker string', () => {
-    expect(ph('whatsapp_number')).toBe('«PH:whatsapp_number»');
+    expect(ph('launch_date')).toBe('«PH:launch_date»');
   });
   it('has every placeholder key from CONTENT.md', () => {
     expect(Object.keys(placeholders).sort()).toEqual([...placeholderKeys].sort());
@@ -27,7 +27,8 @@ describe('content', () => {
   });
   it('global and hero match CONTENT.md', () => {
     expect(global.siteName).toBe('Scoutly');
-    expect(global.primaryButton).toBe('Start on WhatsApp');
+    expect(global.primaryButton).toBe('Join the waitlist');
+    expect(global.ctaHref).toBe('/#join');
     expect(hero.h1).toBe('Find the startup. Write the email. You press SEND.');
   });
   it('nav lists the three items in order, Contact is a mailto link', () => {

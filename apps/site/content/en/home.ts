@@ -166,17 +166,22 @@ export const faq = {
 } as const;
 
 export const join = {
-  heading: 'Send your resume. See your matches.',
-  or: 'Or',
-  waitlistHeading: 'Join the waitlist',
+  heading: 'Scoutly is launching soon. Join the waitlist.',
+  lead: 'We are releasing Scoutly soon. Leave your email and we will write to you the day we launch. Everyone on the waitlist also gets free trials and early-member benefits.',
+  perksLabel: 'What you get for joining',
+  perks: [
+    'An email from us the moment Scoutly launches.',
+    'Free trials, before anyone else.',
+    'Early-member benefits.',
+  ],
   emailLabel: 'Email',
   consentLabel:
-    'I agree that Scoutly may email me about launch and early access. See the privacy page.',
+    'I agree that Scoutly may email me about launch, early access, free trials and benefits. See the privacy page.',
   consentLinkText: 'privacy page',
   submit: 'Join the waitlist',
   sending: 'Sending',
-  success: "You're on the list.",
-  error: "That didn't work. Try again, or start on WhatsApp.",
+  success: "You're on the list. We'll email you when Scoutly launches.",
+  error: "That didn't work. Please try again in a moment.",
   rateLimited: 'Too many tries. Please wait a little and try again.',
   invalidEmail: 'Enter a valid email address.',
   consentRequired: 'Please tick the box to continue.',

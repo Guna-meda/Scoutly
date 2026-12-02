@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { global, nav } from '@content/en';
-import { getWhatsAppLink } from '@/lib/whatsapp';
 import { Container } from '../layout/Container';
 import { Button } from '../ui/Button';
 import { Icon } from '../ui/Icon';
@@ -13,18 +12,13 @@ import { NavLink } from './NavLink';
  * <details>/<summary> disclosure.
  */
 export function Header() {
-  const wa = getWhatsAppLink();
   const links = nav.items.map((item) => (
     <li key={item.href}>
       <NavLink href={item.href} label={item.label} />
     </li>
   ));
   const cta = (className?: string) => (
-    <Button
-      href={wa.href}
-      className={className}
-      data-placeholder={wa.isPlaceholder ? 'true' : undefined}
-    >
+    <Button href={global.ctaHref} className={className}>
       {global.primaryButton}
     </Button>
   );

@@ -3,7 +3,6 @@ import { placeholdersSchema } from './schema';
 
 /** Every key from the placeholder table in docs/site/CONTENT.md. Fill values here. */
 export const placeholders = placeholdersSchema.parse({
-  whatsapp_number: ph('whatsapp_number'),
   legal_entity: ph('legal_entity'),
   grievance_officer: ph('grievance_officer'),
   deletion_sla: ph('deletion_sla'),
