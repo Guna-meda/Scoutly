@@ -75,7 +75,7 @@ Icons: one inline SVG set, 24 px grid, stroke 2.2, round caps, `aria-hidden` unl
 ## 6. Components
 
 - **Button primary**: ink fill, white text, 2 px ink outline, `--r-full`, min height 44, 16/700. Hover lifts 2 px. Press scales to 0.97.
-- **Floating pill** (`Start on WhatsApp`): primary button plus the mark at 28 px. Desktop: fixed bottom right, left of the help bubble, never over the stage zone. Phone: full-width bar, 16 px from the edges. Hides when the closing call to action is visible.
+- **Floating pill** (`Join the waitlist`): primary button plus the mark at 28 px. Desktop: fixed bottom right, left of the help bubble, never over the stage zone. Phone: full-width bar, 16 px from the edges. Hides when the closing call to action is visible.
 - **Help bubble**: 52 px ink circle, chat glyph, fixed bottom right.
 - **Beat card**: height 528 (active) or 64 (collapsed) on the desktop reference; label pill (`--surface`, 2 px ink, 15/700) pinned bottom-left; icon bottom-right; headline top-left, 52 px / 1 / -0.035em.
 - **Device frame**: 330 x 680 reference, 2 px ink outline, `--r-xl`, `--surface` inside.

@@ -56,7 +56,6 @@ Searched the whole app, check scripts and allowlist for "LinkedIn" and "scrap": 
 - `governing_law` (terms)
 - `effective_date` (all legal pages)
 - `security_contact` (security page)
-- `whatsapp_number`: not set, so every Start on WhatsApp button falls back to `#join`
 - Older placeholders unaffected by this task: `launch_date`, `pricing_*`, `analytics_provider`, `social_links`, `og_image_copy`, `verification_method`.
 - Also not supplied: support/contact email. The site already shows `meda.gunavathi25@gmail.com` (`content/en/contact.ts`), described there as owner-supplied; I used it for the Contact link. Confirm it.
 - `NEXT_PUBLIC_SITE_URL` and the production domain.

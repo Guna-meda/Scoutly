@@ -1,12 +1,11 @@
 # Scoutly site: launch checklist
 
-Run `pnpm check:launch` in `apps/site`. It fails while any `«PH:key»` remains, while `NEXT_PUBLIC_WHATSAPP_NUMBER` is unset, or while `scripts/links-pending.json` is non-empty (it is empty now).
+Run `pnpm check:launch` in `apps/site`. It fails while any `«PH:key»` remains or while `scripts/links-pending.json` is non-empty (it is empty now).
 
-## Placeholders (20) and what the owner must supply
+## Placeholders (19) and what the owner must supply
 
 | Key                                                                      | Where it appears                                                                                  | Needed from the owner                                                      |
 | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `whatsapp_number`                                                        | env `NEXT_PUBLIC_WHATSAPP_NUMBER`; every Start on WhatsApp button falls back to `#join` until set | Scoutly WhatsApp number, digits, international format                      |
 | `legal_entity`                                                           | privacy, terms                                                                                    | Company legal name and registered address                                  |
 | `grievance_officer`                                                      | privacy                                                                                           | DPDP grievance officer name and contact                                    |
 | `deletion_sla`                                                           | home (control, FAQ 10), privacy, data-deletion                                                    | How fast deletion requests are handled                                     |
@@ -28,7 +27,7 @@ Run `pnpm check:launch` in `apps/site`. It fails while any `«PH:key»` remains,
 
 - Google OAuth verification: follow `GOOGLE_VERIFICATION.md`.
 - Hosting and domain; set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_ENV=production` (until then every page is noindex and robots disallows all).
-- Waitlist and deletion storage: dev store writes `.data/*.jsonl`. Production needs a real store behind `WaitlistStore` (`src/lib/waitlist-store.ts`). The rate limiter is in memory and per instance; use a shared store when running more than one instance. Set `RATE_LIMIT_SALT`.
+- Waitlist and deletion storage: set `WAITLIST_STORE=webhook` and the Google Sheet receiver in `WAITLIST_SETUP.md`. Without it the form errors in production. The rate limiter is in memory and per instance; use a shared store when running more than one instance. Set `RATE_LIMIT_SALT`.
 - Someone must read the deletion requests and act on them within the promised time.
 - Lawyer review of privacy, terms, cookies, consent text and the draft banner (then remove "Draft, pending lawyer review.").
 - Analytics choice (default: none).
