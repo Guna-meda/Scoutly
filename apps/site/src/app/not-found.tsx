@@ -1,12 +1,10 @@
 import Link from 'next/link';
 import { global } from '@content/en';
 import { Button } from '@/components/ui/Button';
-import { getWhatsAppLink } from '@/lib/whatsapp';
 import { Section } from '@/components/layout/Section';
 import { BodyL, H2 } from '@/components/ui/Text';
 
 export default function NotFound() {
-  const wa = getWhatsAppLink();
   return (
     <Section>
       <H2 as="h1">{global.notFound.title}</H2>
@@ -17,7 +15,7 @@ export default function NotFound() {
         </Link>
       </BodyL>
       <p className="mt-6">
-        <Button href={wa.href}>{global.primaryButton}</Button>
+        <Button href={global.ctaHref}>{global.primaryButton}</Button>
       </p>
     </Section>
   );

@@ -20,7 +20,7 @@ Legal pages carry a visible banner: "Draft, pending lawyer review." Do not prese
 
 ## 2. Home page sections (order)
 
-1. **Top bar**: mark, How it works, FAQ, Contact (mailto), Start on WhatsApp. Privacy and Terms are in the footer. Sticky, never overlaps the stage. Hides on scroll down, returns on scroll up.
+1. **Top bar**: mark, How it works, FAQ, Contact (mailto), Join the waitlist (every call-to-action points to `/#join`). Privacy and Terms are in the footer. Sticky, never overlaps the stage. Hides on scroll down, returns on scroll up.
 2. **Hero**: H1, lead, primary button, "No emails sent without your SEND", looping sample device.
 3. **Feature row**: Simple, Specific, Yours. Each card is a link that jumps to its beat.
 4. **Pinned stage**: see MOTION.md and DESIGN_SYSTEM.md section 7.
@@ -40,12 +40,10 @@ Anchors: `#how-it-works` (stage), `#find`, `#email`, `#control`, `#faq`, `#join`
 - Content: `apps/site/content/en/*.ts`, typed with a schema (zod). One file per section plus `global.ts`, `faq.ts`, `legal/*.ts`, `placeholders.ts`. Locale folders later (`content/hi/`). Components never contain user-facing strings.
 - Feature flags in `content/flags.ts` or env: `pricing` (false), `repliesBeat` (true), `waitlist` (true).
 - Env vars (`.env.example` documented, never commit real values):
-  - `NEXT_PUBLIC_WHATSAPP_NUMBER` (digits only, international format, **placeholder until owner supplies**)
   - `NEXT_PUBLIC_SITE_URL`
-  - `WAITLIST_STORE` (how submissions are stored, decided in W05)
+  - `WAITLIST_STORE`, `WAITLIST_WEBHOOK_URL`, `WAITLIST_WEBHOOK_SECRET` (see WAITLIST_SETUP.md)
   - `RATE_LIMIT_SALT`
   - `ANALYTICS_*` (provider key, only loaded after consent)
-- WhatsApp link builder: `https://wa.me/<number>?text=Hi` with the text URL-encoded. If the number is a placeholder, the button renders but is marked and `check:launch` fails.
 
 ## 4. Waitlist and deletion-request API
 

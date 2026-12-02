@@ -3,7 +3,8 @@ import { globalSchema } from './schema';
 export const global = globalSchema.parse({
   siteName: 'Scoutly',
   homeLinkLabel: 'Scoutly home',
-  primaryButton: 'Start on WhatsApp',
+  primaryButton: 'Join the waitlist',
+  ctaHref: '/#join',
   secondaryButton: 'Join the waitlist',
   nav: {
     howItWorks: 'How it works',

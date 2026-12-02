@@ -9,7 +9,6 @@ import { MobileMenu } from '@/components/shell/MobileMenu';
 import { SkipLink } from '@/components/shell/SkipLink';
 import { ConsentAnalytics } from '@/components/legal/ConsentAnalytics';
 import { pageMetadata } from '@/lib/metadata';
-import { getWhatsAppLink } from '@/lib/whatsapp';
 import '@/styles/globals.css';
 
 const font = Bricolage_Grotesque({
@@ -26,7 +25,6 @@ const jsFlag = { __html: "document.documentElement.classList.add('js')" };
 export const metadata: Metadata = pageMetadata({ title: null, description: hero.lead, path: '/' });
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const wa = getWhatsAppLink();
   return (
     <html lang="en" className={font.variable} suppressHydrationWarning>
       <head>
@@ -46,8 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <FloatingCta
           label={global.primaryButton}
           helpLabel={global.helpLabel}
-          href={wa.href}
-          isPlaceholder={wa.isPlaceholder}
+          href={global.ctaHref}
         />
       </body>
     </html>

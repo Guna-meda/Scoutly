@@ -20,7 +20,6 @@ import { Mark } from '../ui/Mark';
 import { Pill } from '../ui/Pill';
 import { Body, BodyL, Display, H2, H3, Label, UI } from '../ui/Text';
 import { SubmitForm } from '../forms/SubmitForm';
-import { getWhatsAppLink } from '@/lib/whatsapp';
 import { FaqList } from './Faq';
 import { FindSteps } from './FindSteps';
 import { HeroDevice } from './HeroDevice';
@@ -28,7 +27,6 @@ import { TeamsSelect } from './TeamsSelect';
 import { TypedEmail } from './TypedEmail';
 
 export function Hero() {
-  const wa = getWhatsAppLink();
   return (
     <Section as="div" className="hero">
       <div className="hero-grid">
@@ -39,12 +37,7 @@ export function Hero() {
             {hero.lead}
           </BodyL>
           <div className="hero-cta">
-            <Button
-              href={wa.href}
-              size="lg"
-              icon={<Mark size={28} />}
-              data-placeholder={wa.isPlaceholder ? 'true' : undefined}
-            >
+            <Button href={global.ctaHref} size="lg" icon={<Mark size={28} />}>
               {hero.button}
             </Button>
             <UI as="p" className="hero-small">
@@ -210,25 +203,19 @@ export function FaqSection() {
 }
 
 export function JoinSection({ waitlist }: { waitlist: boolean }) {
-  const wa = getWhatsAppLink();
   return (
     <Section id="join" labelledBy="join-h" className="join">
       <H2 id="join-h">{join.heading}</H2>
-      <div className="join-cta">
-        <Button
-          href={wa.href}
-          size="lg"
-          icon={<Mark size={28} />}
-          data-placeholder={wa.isPlaceholder ? 'true' : undefined}
-        >
-          {global.primaryButton}
-        </Button>
-      </div>
+      <BodyL as="p">{join.lead}</BodyL>
       {waitlist ? (
         <div className="join-wait">
-          <H3 as="h3">
-            {join.or} {join.waitlistHeading.toLowerCase()}
-          </H3>
+          <ul className="legal-list" aria-label={join.perksLabel}>
+            {join.perks.map((perk) => (
+              <li key={perk} className="t-body">
+                {perk}
+              </li>
+            ))}
+          </ul>
           <SubmitForm endpoint="/api/waitlist" text={join} />
         </div>
       ) : null}

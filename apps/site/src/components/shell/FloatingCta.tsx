@@ -11,14 +11,13 @@ type Props = {
   label: string;
   helpLabel: string;
   href: string;
-  isPlaceholder: boolean;
 };
 
 /**
- * Floating "Start on WhatsApp" pill plus the help bubble. The pill slides away and becomes inert
+ * Floating "Join the waitlist" pill plus the help bubble. The pill slides away and becomes inert
  * while an element with id="join" is on screen; with no #join on the page it stays.
  */
-export function FloatingCta({ label, helpLabel, href, isPlaceholder }: Props) {
+export function FloatingCta({ label, helpLabel, href }: Props) {
   const [away, setAway] = useState(false);
   const [helpAway, setHelpAway] = useState(false);
   const pathname = usePathname();
@@ -65,12 +64,7 @@ export function FloatingCta({ label, helpLabel, href, isPlaceholder }: Props) {
         data-away={away ? 'true' : 'false'}
         inert={away}
       >
-        <Button
-          href={href}
-          size="lg"
-          icon={<Mark size={28} />}
-          data-placeholder={isPlaceholder ? 'true' : undefined}
-        >
+        <Button href={href} size="lg" icon={<Mark size={28} />}>
           {label}
         </Button>
       </div>

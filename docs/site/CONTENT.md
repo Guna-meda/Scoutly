@@ -16,7 +16,7 @@ Status: **draft copy for owner review.** Every line follows the voice rules belo
 ## Global
 
 - Site name: Scoutly
-- Primary button: **Start on WhatsApp** (links to `wa.me/«PH:whatsapp_number»?text=Hi`)
+- Primary button: **Join the waitlist** (links to `/#join`). Every try-the-product button goes there until launch.
 - Secondary: **Join the waitlist**
 - Nav (header and phone menu): How it works · FAQ · Contact (mailto the contact email). Privacy and Terms are in the footer.
 - Footer disclaimer: **Scoutly is not affiliated with WhatsApp or Meta.**
@@ -27,7 +27,7 @@ Status: **draft copy for owner review.** Every line follows the voice rules belo
 - Eyebrow: A talent agent on WhatsApp
 - H1: **Find the startup. Write the email. You press SEND.**
 - Lead: Scoutly finds early-stage startups that fit you, finds the right person to write to, and drafts a short email from your own work. Nothing goes out until you reply SEND.
-- Button: Start on WhatsApp
+- Button: Join the waitlist
 - Small line under the button: No emails sent without your SEND.
 - Device caption (hero loop): Sample conversation
 
@@ -136,10 +136,10 @@ Trimmed to six on 2026-11-05 and to five on 2026-11-22 (the LinkedIn question wa
 ## 10. Closing call and waitlist
 
 - H2: **Send your resume. See your matches.**
-- Button: Start on WhatsApp
-- Or: Join the waitlist (email field, label "Email", button "Join the waitlist")
-- Consent text (checkbox, required): "I agree that Scoutly may email me about launch and early access. See the privacy page." *(lawyer to confirm)*
-- Success: "You're on the list." Error: "That didn't work. Try again, or start on WhatsApp."
+- H2: **Scoutly is launching soon. Join the waitlist.** Lead says we release soon, we email on launch day, and waitlist members get free trials and early-member benefits (no numbers or dates until the owner decides them).
+- Form: email field, label "Email", button "Join the waitlist"
+- Consent text (checkbox, required): "I agree that Scoutly may email me about launch, early access, free trials and benefits. See the privacy page." *(lawyer to confirm)*
+- Success: "You're on the list." Error: "That didn't work. Please try again in a moment."
 
 ## 11. Footer
 
@@ -151,7 +151,6 @@ Every placeholder is rendered visibly in preview builds (as `«PH:key»`) and **
 
 | Key | What I need from the owner |
 |---|---|
-| `whatsapp_number` | Scoutly's WhatsApp number (env var `NEXT_PUBLIC_WHATSAPP_NUMBER`) |
 | `legal_entity` | Company legal name and registered address |
 | `grievance_officer` | DPDP grievance officer name and contact |
 | `deletion_sla` | How fast deletion requests are handled |
