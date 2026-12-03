@@ -31,7 +31,6 @@ export default function HomePage() {
       <Hero />
       <FeatureRow />
       <StageSection />
-      <GmailSection />
       <TeamsSection />
       <FindSection />
       <EmailSection />
@@ -39,6 +38,7 @@ export default function HomePage() {
       {flags.pricing ? <PricingSection /> : null}
       <FaqSection />
       <JoinSection waitlist={flags.waitlist} />
+      <GmailSection />
     </>
   );
 }
