@@ -142,20 +142,36 @@ export const faq = {
   heading: 'Questions',
   items: [
     {
+      q: 'Is Scoutly live yet?',
+      a: 'Not yet. We are launching soon. Join the waitlist and we will email you the day we launch. Waitlist members also get free trials and early-member benefits.',
+    },
+    {
+      q: 'What do I need to send Scoutly?',
+      a: 'Your resume, or just tell Scoutly about your work. You do it all in a chat on WhatsApp.',
+    },
+    {
+      q: 'How does Scoutly find startups?',
+      a: 'From public information such as careers pages, funding news and founder posts. It includes startups with no open role, and tells you whether each one is hiring or a cold intro.',
+    },
+    {
       q: 'Will Scoutly send emails without asking me?',
       a: 'No. You see the exact draft first. Nothing is sent until you reply SEND. You can also EDIT or DISCARD.',
+    },
+    {
+      q: 'Which email address does it send from?',
+      a: 'Your own Gmail, so replies come straight to you.',
+    },
+    {
+      q: 'What does Scoutly do with my Gmail?',
+      a: 'You connect Gmail only when you choose to. Scoutly sends the emails you approved and reads only the threads it sent itself, to see replies, bounces and opt-outs. It reads no other mail. Send DISCONNECT in the chat to disconnect at any time.',
     },
     {
       q: 'What if a founder says stop?',
       a: 'Follow-ups stop on any reply, a bounce or an opt-out. Scoutly does not keep nudging.',
     },
     {
-      q: 'Which email address does it send from?',
-      a: 'Your own Gmail, so replies come to you.',
-    },
-    {
       q: 'Can I delete my data?',
-      a: `Yes. Use the data deletion request page. (Response time: ${ph('deletion_sla')})`,
+      a: 'Yes. Use the data deletion request page. We confirm by email before we delete anything.',
     },
     {
       q: 'Will this get me an interview or a job?',
