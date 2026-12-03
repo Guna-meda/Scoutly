@@ -25,7 +25,7 @@ Status: **draft copy for owner review.** Every line follows the voice rules belo
 ## 1. Hero
 
 - Eyebrow: A talent agent on WhatsApp
-- H1: **Find the startup. Write the email. You press SEND.**
+- H1: **Find startups that fit you. Email the person who hires.**
 - Lead: Scoutly finds early-stage startups that fit you, finds the right person to write to, and drafts a short email from your own work. Nothing goes out until you reply SEND.
 - Button: Join the waitlist
 - Small line under the button: No emails sent without your SEND.
@@ -77,7 +77,7 @@ Quick replies: SEND · EDIT · DISCARD. After SEND: "Sent from your own Gmail. I
 
 Email format rules (the sample obeys them; so must any new sample): first-name greeting, three short paragraphs of at most two lines, one blank line between them, about 60 to 90 words, one easy ask, no placeholders, only facts the user confirmed.
 
-## 3b. How Scoutly uses your Gmail (home, after the stage; anchor `#gmail`)
+## 3b. How Scoutly uses your Gmail (home, last section before the footer; anchor `#gmail`)
 
 Plain words, for users and for Google OAuth verification. Two permissions: send the emails you approved from your own account, and read-only access used only for the threads Scoutly itself sent (to see replies, bounces and opt-outs and stop follow-ups). No other mail is read. No advertising use, no selling. Disconnect any time. Links to `/privacy#google-user-data`. Copy lives in `content/en/home.ts` (`gmail`).
 

@@ -24,14 +24,14 @@ Legal pages carry a visible banner: "Draft, pending lawyer review." Do not prese
 2. **Hero**: H1, lead, primary button, "No emails sent without your SEND", looping sample device.
 3. **Feature row**: Simple, Specific, Yours. Each card is a link that jumps to its beat.
 4. **Pinned stage**: see MOTION.md and DESIGN_SYSTEM.md section 7.
-   - **How Scoutly uses your Gmail** (`#gmail`) follows the stage, with a body link to `/privacy#google-user-data`.
+
 5. **Replies come to you** (optional, flag `repliesBeat`, default on).
 6. **How Scoutly finds the right person**: sticky heading plus five steps.
 7. **What an email looks like**: good against typical.
 8. **You stay in control**: six items, link to Privacy.
 9. **Pricing**: behind flag `pricing`, default off.
 10. **FAQ**: 12 questions, `FAQPage` structured data.
-11. **Closing call, waitlist and footer**.
+11. **Closing call and waitlist**, then **How Scoutly uses your Gmail** (`#gmail`, with a body link to `/privacy#google-user-data`), then the footer.
 
 Anchors: `#how-it-works` (stage), `#find`, `#email`, `#control`, `#faq`, `#join`.
 
