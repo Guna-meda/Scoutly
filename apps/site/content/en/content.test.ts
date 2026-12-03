@@ -65,8 +65,8 @@ describe('content', () => {
       'Links you share, such as a portfolio or LinkedIn page: we read the public details on that page to build your profile.',
     );
   });
-  it('the FAQ shows no placeholder text', () => {
+  it('the FAQ has at most six questions and no placeholder text', () => {
     expect(JSON.stringify(faq)).not.toContain('«PH:');
-    expect(faq.items.length).toBeGreaterThanOrEqual(8);
+    expect(faq.items.length).toBeLessThanOrEqual(6);
   });
 });

@@ -125,17 +125,14 @@ Plain words, for users and for Google OAuth verification. Two permissions: send 
 
 ## 9. FAQ
 
-Reworked on 2026-12-03 at the owner's request: nine questions, no placeholders. The LinkedIn question stays removed (its answer was false). Do not add back the earlier dropped ones (follow-up count, who it writes to, made-up claims, company types, email length, WhatsApp affiliation) without asking. The footer still carries the "not affiliated" line.
+Reworked on 2026-12-03 at the owner's request: at most six questions, no placeholders. Do not add more. The LinkedIn question stays removed (its answer was false). Do not add back the earlier dropped ones (follow-up count, who it writes to, made-up claims, company types, email length, WhatsApp affiliation) without asking. The footer still carries the "not affiliated" line.
 
 1. **Is Scoutly live yet?** Not yet. Launching soon. Join the waitlist; waitlist members get free trials and early-member benefits.
-2. **What do I need to send Scoutly?** Your resume, or tell it about your work, on WhatsApp.
-3. **How does Scoutly find startups?** Public information: careers pages, funding news, founder posts. Includes startups with no open role.
-4. **Will Scoutly send emails without asking me?** No. You see the exact draft first. Nothing is sent until you reply SEND.
-5. **Which email address does it send from?** Your own Gmail.
-6. **What does Scoutly do with my Gmail?** Connected only by choice. Sends approved emails, reads only the threads it sent. DISCONNECT any time.
-7. **What if a founder says stop?** Follow-ups stop on any reply, a bounce or an opt-out.
-8. **Can I delete my data?** Yes, via the data deletion request page. No placeholder text in FAQ answers.
-9. **Will this get me an interview or a job?** We can't promise that.
+2. **How does Scoutly find startups?** Public information: careers pages, funding news, founder posts. Includes startups with no open role.
+3. **Will Scoutly send emails without asking me?** No. You see the exact draft first. Nothing is sent until you reply SEND.
+4. **What does Scoutly do with my Gmail?** Connected only by choice. Sends approved emails from your own account, reads only the threads it sent. DISCONNECT any time.
+5. **What if a founder says stop?** Follow-ups stop on any reply, a bounce or an opt-out.
+6. **Can I delete my data?** Yes, via the data deletion request page. No placeholder text in FAQ answers.
 
 ## 10. Closing call and waitlist
 

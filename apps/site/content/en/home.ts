@@ -146,10 +146,6 @@ export const faq = {
       a: 'Not yet. We are launching soon. Join the waitlist and we will email you the day we launch. Waitlist members also get free trials and early-member benefits.',
     },
     {
-      q: 'What do I need to send Scoutly?',
-      a: 'Your resume, or just tell Scoutly about your work. You do it all in a chat on WhatsApp.',
-    },
-    {
       q: 'How does Scoutly find startups?',
       a: 'From public information such as careers pages, funding news and founder posts. It includes startups with no open role, and tells you whether each one is hiring or a cold intro.',
     },
@@ -158,12 +154,8 @@ export const faq = {
       a: 'No. You see the exact draft first. Nothing is sent until you reply SEND. You can also EDIT or DISCARD.',
     },
     {
-      q: 'Which email address does it send from?',
-      a: 'Your own Gmail, so replies come straight to you.',
-    },
-    {
       q: 'What does Scoutly do with my Gmail?',
-      a: 'You connect Gmail only when you choose to. Scoutly sends the emails you approved and reads only the threads it sent itself, to see replies, bounces and opt-outs. It reads no other mail. Send DISCONNECT in the chat to disconnect at any time.',
+      a: 'You connect Gmail only when you choose to. Scoutly sends the emails you approved, from your own account, and reads only the threads it sent itself, to see replies, bounces and opt-outs. It reads no other mail. Send DISCONNECT in the chat to disconnect at any time.',
     },
     {
       q: 'What if a founder says stop?',
@@ -172,10 +164,6 @@ export const faq = {
     {
       q: 'Can I delete my data?',
       a: 'Yes. Use the data deletion request page. We confirm by email before we delete anything.',
-    },
-    {
-      q: 'Will this get me an interview or a job?',
-      a: "We can't promise that. Scoutly helps you write good emails and reach the right people. Replies are up to them.",
     },
   ],
   toggleLabel: 'Show or hide the answer',
