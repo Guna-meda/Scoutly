@@ -44,7 +44,13 @@ export class WebhookStore implements WaitlistStore {
     });
     if (!res.ok) throw new Error(`webhook ${res.status}`);
     // Apps Script answers 200 even for its own errors, so the receiver must reply with the text "ok".
-    if ((await res.text()).trim().toLowerCase() !== 'ok') throw new Error('webhook refused');
+    const text = (await res.text()).trim();
+    if (text.toLowerCase() !== 'ok') {
+      const hint = /^<(!doctype|html)/i.test(text)
+        ? 'got an HTML page (is the web app shared with "Anyone", and redeployed?)'
+        : `got "${text.slice(0, 40)}" (a wrong secret answers "forbidden")`;
+      throw new Error(`webhook refused: ${hint}`);
+    }
   }
 }
 

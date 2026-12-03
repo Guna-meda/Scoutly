@@ -74,7 +74,9 @@ export async function handleSubmit(req: Request, kind: Kind): Promise<Response> 
       ...(data.details ? { details: data.details } : {}),
       at: new Date().toISOString(),
     });
-  } catch {
+  } catch (err) {
+    // The reason goes to the server log (Vercel > Logs). Never the email or any personal data.
+    console.error('[waitlist] store failed:', err instanceof Error ? err.message : 'unknown');
     return json({ ok: false, error: 'server' }, 500);
   }
   // Generic success, also for duplicates: never reveal whether an email exists.
