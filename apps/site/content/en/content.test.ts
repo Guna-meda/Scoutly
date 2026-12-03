@@ -29,7 +29,7 @@ describe('content', () => {
     expect(global.siteName).toBe('Scoutly');
     expect(global.primaryButton).toBe('Join the waitlist');
     expect(global.ctaHref).toBe('/#join');
-    expect(hero.h1).toBe('Find startups that fit you. Email the person who hires.');
+    expect(hero.h1).toBe('We find startups that fit you. We write the email. You click SEND.');
   });
   it('nav lists the three items in order, Contact is a mailto link', () => {
     expect(nav.items).toEqual([

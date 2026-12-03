@@ -25,7 +25,7 @@ Status: **draft copy for owner review.** Every line follows the voice rules belo
 ## 1. Hero
 
 - Eyebrow: A talent agent on WhatsApp
-- H1: **Find startups that fit you. Email the person who hires.**
+- H1: **We find startups that fit you. We write the email. You click SEND.**
 - Lead: Scoutly finds early-stage startups that fit you, finds the right person to write to, and drafts a short email from your own work. Nothing goes out until you reply SEND.
 - Button: Join the waitlist
 - Small line under the button: No emails sent without your SEND.
