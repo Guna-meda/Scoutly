@@ -4,6 +4,7 @@ Every signup from the home page form (`POST /api/waitlist`) is validated, rate l
 
 | `WAITLIST_STORE` | What it does | Use for |
 |---|---|---|
+| `email` | Emails the owner at the contact address for every signup, through Resend. The inbox is the list. | **Simplest. Use this to start.** |
 | `webhook` | Sends each signup to `WAITLIST_WEBHOOK_URL`. The receiver must answer with the text `ok`. | **Production.** Recommended receiver: a Google Sheet (below). |
 | `file` | Appends to `.data/waitlist.jsonl` on the server's own disk. | Development, or a server with a disk that persists. Not for Vercel, Netlify or any host with a temporary disk: the list would vanish. |
 | unset | `file` in development. **In production the form returns an error.** | Forces you to choose before launch. |
@@ -19,7 +20,16 @@ WAITLIST_WEBHOOK_SECRET=<a long random string>
 RATE_LIMIT_SALT=<another long random string>
 ```
 
-## Your list of emails: a Google Sheet
+## Option A (simplest): an email to you for every signup
+
+1. Create a free account at resend.com **with the same address that should receive the notices** (the contact address in `content/en/contact.ts`). Until you verify a domain in Resend, it only delivers to its own account address.
+2. In Resend, create an API key (sending access).
+3. In Vercel set `WAITLIST_STORE=email` and `RESEND_API_KEY=<the key>`, then redeploy. Optional: `WAITLIST_NOTIFY_TO` to send to a different address.
+4. Join the waitlist once on the live site and check the email arrives. The first one may land in spam: mark it "Not spam".
+
+To get a list, search your inbox for "Scoutly: new waitlist signup". The emails carry the signup time and consent version. Resend processes each address on Scoutly's behalf, so name it under data processors in the privacy policy. Deleting a person means deleting their emails from your inbox.
+
+## Option B: a Google Sheet (a real list you can download)
 
 1. Create a new Google Sheet. Name it "Scoutly waitlist". Only you can open it.
 2. In the Sheet, open **Extensions > Apps Script** and replace the code with the script below. Set `SECRET` to the same string as `WAITLIST_WEBHOOK_SECRET`.

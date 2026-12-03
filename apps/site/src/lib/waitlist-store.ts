@@ -1,5 +1,6 @@
 import { appendFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import { CONTACT_EMAIL } from '@content/en/contact';
 
 export type SignupRecord = {
   email: string;
@@ -54,12 +55,59 @@ export class WebhookStore implements WaitlistStore {
   }
 }
 
+/**
+ * Sends the owner an email for every signup, through the Resend API. The inbox is the list.
+ * Without a verified domain Resend only delivers to the address of the Resend account itself,
+ * so sign up there with the same address that receives the notices.
+ */
+export class EmailNotifyStore implements WaitlistStore {
+  constructor(
+    private readonly apiKey: string,
+    private readonly to: string,
+    private readonly from = 'Scoutly <onboarding@resend.dev>',
+  ) {}
+  async add(record: SignupRecord): Promise<void> {
+    const deletion = record.kind === 'deletion';
+    const lines = [
+      deletion ? 'New data deletion request' : 'New waitlist signup',
+      '',
+      `Email: ${record.email}`,
+      `Time (UTC): ${record.at}`,
+      `Consent text version: ${record.consentVersion}`,
+      ...(record.details ? ['', `Details: ${record.details}`] : []),
+    ];
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${this.apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: this.from,
+        to: [this.to],
+        subject: deletion ? 'Scoutly: data deletion request' : 'Scoutly: new waitlist signup',
+        text: lines.join('\n'),
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) {
+      const detail = (await res.text()).slice(0, 160).replace(/\s+/g, ' ');
+      throw new Error(`resend ${res.status}: ${detail}`);
+    }
+  }
+}
+
 /** Picks the store from env. Throws in production when nothing durable is configured. */
 export function storeFromEnv(env: Record<string, string | undefined>): WaitlistStore {
   const kind = env.WAITLIST_STORE;
   if (kind === 'webhook') {
     if (!env.WAITLIST_WEBHOOK_URL) throw new Error('WAITLIST_WEBHOOK_URL is not set');
     return new WebhookStore(env.WAITLIST_WEBHOOK_URL, env.WAITLIST_WEBHOOK_SECRET);
+  }
+  if (kind === 'email') {
+    if (!env.RESEND_API_KEY) throw new Error('RESEND_API_KEY is not set');
+    return new EmailNotifyStore(
+      env.RESEND_API_KEY,
+      env.WAITLIST_NOTIFY_TO || CONTACT_EMAIL,
+      env.RESEND_FROM || undefined,
+    );
   }
   if (kind === 'file' || (!kind && env.NODE_ENV !== 'production')) return new FileStore();
   throw new Error('WAITLIST_STORE is not configured');
