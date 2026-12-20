@@ -93,7 +93,7 @@ export const stage = stageSchema.parse({
     signoff: 'Thanks, Aarav',
     quickReplies: { send: 'SEND', edit: 'EDIT', discard: 'DISCARD' },
     sentNote:
-      'Sent from your own Gmail. I follow up on day 4 to 5 and day 12 to 14, and stop the moment anyone replies.',
+      "Sent from your own Gmail. I'll ask in 4 working days if they replied, and follow up only if you say so.",
   },
 });
 

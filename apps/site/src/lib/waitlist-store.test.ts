@@ -3,7 +3,7 @@ import { EmailNotifyStore, FileStore, storeFromEnv, WebhookStore } from './waitl
 
 const record = {
   email: 'a@b.co',
-  kind: 'waitlist' as const,
+  kind: 'deletion' as const,
   consentVersion: 'v',
   at: '2026-12-02T00:00:00.000Z',
 };
@@ -63,7 +63,7 @@ describe('EmailNotifyStore', () => {
     expect(call[0]).toBe('https://api.resend.com/emails');
     const sent = JSON.parse(String(call[1].body));
     expect(sent.to).toEqual(['owner@x.test']);
-    expect(sent.subject).toBe('Scoutly: new waitlist signup');
+    expect(sent.subject).toBe('Scoutly: data deletion request');
     expect(sent.text).toContain('Email: a@b.co');
   });
   it('throws when Resend refuses, so the visitor sees an error', async () => {

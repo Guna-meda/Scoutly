@@ -1,6 +1,7 @@
 import { global } from './global';
 import { CONTACT_EMAIL } from './contact';
 import { footerSchema } from './schema';
+import { WHATSAPP_HREF } from './whatsapp';
 
 export const footer = footerSchema.parse({
   tagline: 'A talent agent on WhatsApp. You press SEND.',
@@ -8,12 +9,13 @@ export const footer = footerSchema.parse({
   exploreLinks: [
     { label: 'How it works', href: '/#how-it-works' },
     { label: 'Frequently asked questions', href: '/#faq' },
-    { label: 'Start or join the waitlist', href: '/#join' },
+    { label: 'Chat on WhatsApp', href: WHATSAPP_HREF ?? '/#join' },
   ],
   legalLabel: 'Legal',
   legalLinks: [
     { label: 'Privacy', href: '/privacy' },
     { label: 'Terms', href: '/terms' },
+    { label: 'Contact', href: '/contact' },
     { label: 'Cookie preferences', href: '/cookies' },
     { label: 'Data deletion request', href: '/data-deletion' },
     { label: 'Security', href: '/security' },

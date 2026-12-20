@@ -27,7 +27,8 @@ Run `pnpm check:launch` in `apps/site`. It fails while any `«PH:key»` remains 
 
 - Google OAuth verification: follow `GOOGLE_VERIFICATION.md`.
 - Hosting and domain; set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_ENV=production` (until then every page is noindex and robots disallows all).
-- Waitlist and deletion storage: set `WAITLIST_STORE=webhook` and the Google Sheet receiver in `WAITLIST_SETUP.md`. Without it the form errors in production. The rate limiter is in memory and per instance; use a shared store when running more than one instance. Set `RATE_LIMIT_SALT`.
+- The buttons open the bot's number 918904569559 by default. Set `NEXT_PUBLIC_WHATSAPP_NUMBER` only if the bot moves to another number.
+- Deletion request storage: set `WAITLIST_STORE=webhook` and the Google Sheet receiver in `WAITLIST_SETUP.md`. Without it the form errors in production. The rate limiter is in memory and per instance; use a shared store when running more than one instance. Set `RATE_LIMIT_SALT`.
 - Someone must read the deletion requests and act on them within the promised time.
 - Lawyer review of privacy, terms, cookies, consent text and the draft banner (then remove "Draft, pending lawyer review.").
 - Analytics choice (default: none).
@@ -40,7 +41,8 @@ Run `pnpm check:launch` in `apps/site`. It fails while any `«PH:key»` remains 
 - [ ] `LAUNCH=1 pnpm check:launch` passes.
 - [ ] Read every page once for the honesty rules: no invented numbers, proof or outcome promises; competitor never named; WhatsApp disclaimer in footer; all sample data tagged SAMPLE.
 - [ ] Phone check on a real Android device (360 to 412 wide): stage pins, controls reachable, no clipping.
-- [ ] Submit the waitlist and deletion forms end to end, including a duplicate and a rate-limit hit.
+- [ ] Tap Chat on WhatsApp on a phone and a laptop and check it opens the bot's chat.
+- [ ] Submit the deletion form end to end, including a duplicate and a rate-limit hit.
 - [ ] Cookie preferences: change choice, reload, choice persists; nothing loads without consent.
 - [ ] Keyboard pass and a screen-reader pass of home, FAQ and forms.
 - [ ] Share preview of `/` renders the Open Graph image.

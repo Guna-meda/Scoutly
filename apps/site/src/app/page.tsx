@@ -37,7 +37,7 @@ export default function HomePage() {
       <ControlSection />
       {flags.pricing ? <PricingSection /> : null}
       <FaqSection />
-      <JoinSection waitlist={flags.waitlist} />
+      <JoinSection />
       <GmailSection />
     </>
   );

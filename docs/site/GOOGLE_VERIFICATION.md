@@ -7,7 +7,9 @@ Scopes requested:
 | Scope | Plain name | Class |
 |---|---|---|
 | `https://www.googleapis.com/auth/gmail.send` | Send email on your behalf | Sensitive |
-| `https://www.googleapis.com/auth/gmail.readonly` | Read-only access to Gmail | **Restricted** (see section 5) |
+| `openid`, `email` | Your email address | Non-sensitive |
+
+Send-only since 2026-12-20 (backend ADR-0016 and ADR-0019): Scoutly never requests `gmail.readonly`, `gmail.compose` or any other read scope. The backend keeps `GMAIL_READ_ENABLED=false`.
 
 ## 1. What to enter in Google Auth Platform > Branding
 
@@ -16,7 +18,7 @@ Scopes requested:
 | Field | Value |
 |---|---|
 | App name | `Scoutly` (exactly this, same as the page title, header and legal pages) |
-| User support email | `<support email>`. The site currently shows `meda.gunavathi25@gmail.com` in the footer and the Contact link. Confirm it is the address you want Google to use. |
+| User support email | `<support email>`. The site shows `privacy@scoutlynow.in` in the footer and the Contact link. Make sure that mailbox works before you submit. |
 | App logo | Upload `apps/site/public/scoutly-logo-120.png` (120 x 120). A 512 x 512 version is at `apps/site/public/scoutly-logo-512.png`. |
 | Application home page | `<SITE_URL>/` |
 | Application privacy policy link | `<SITE_URL>/privacy` |
@@ -43,15 +45,9 @@ Paste into the "justification" fields. Edit anything that is not true of the pro
 
 > Scoutly is a job-search assistant that runs on WhatsApp. A user tells Scoutly about their work, Scoutly finds early-stage startups and drafts a short outreach email, and the user approves the exact email by replying SEND. Scoutly then needs to send that approved email from the user's own Gmail address, so that it comes from the person who wrote it and replies come straight back to them. `gmail.send` is the narrowest scope that does this: it only lets Scoutly send messages. It does not let Scoutly read, list, change or delete anything in the mailbox. Nothing is sent without the user's SEND. A narrower scope does not exist for sending.
 
-### `gmail.readonly`
-
-> After Scoutly sends an approved email, it follows up at most twice. It must stop the moment the recipient replies, the email bounces or the recipient opts out; otherwise it would keep emailing someone who answered or asked to stop. To know that, Scoutly needs to read the email threads that Scoutly itself created. It also needs to read the thread to confirm whether a send actually went out after a crash or timeout, so that it never sends the same email twice and never reports a failed send as sent. We use the read access only on threads Scoutly sent. We do not read, search or store other mail. `gmail.send` alone cannot do this because it cannot read anything. `gmail.metadata` cannot do this because it does not include message bodies, and detecting a reply or an opt-out needs the reply text. Data from this scope is used only for these features. It is not used for advertising, not sold, and not used to train generalized machine-learning models.
-
 Notes for the owner, so the justification stays true:
 
-- Google offers `gmail.readonly` for the whole mailbox. "Only threads Scoutly sent" is how Scoutly uses the access, not a restriction Google enforces. Make sure the code really does only fetch threads it created (by stored thread id) and say so in the demo.
-- If you decide reply text is sent to a language model provider, say so here too (see the privacy page, "Who receives it"). Google asks about third-party transfer.
-- Check whether a narrower scope than `gmail.readonly` would now work for you (for example `gmail.metadata` plus a different way of seeing replies). Google may ask why not. The draft above says why not for `gmail.metadata`; confirm that is still right for the product.
+- Scoutly has no read scope. Replies come back to the user's own Gmail; the user tells Scoutly in the chat (REPLIED, BOUNCED, OPTED OUT, or the answer to the reply check). Do not describe any reply detection to Google.
 
 ## 4. Demo video script
 
@@ -59,40 +55,37 @@ Requirements: upload to YouTube as **Unlisted** and paste the link in the verifi
 
 1. **Site.** Show the home page at its production URL. Scroll to "How Scoutly uses your Gmail". Click through to the privacy policy and show the URL in the address bar and the "Google user data" section, including the Limited Use statement.
 2. **Start the connect flow.** In the WhatsApp chat with Scoutly (screen-record the phone or WhatsApp Web), start connecting Gmail, then open the link Scoutly sends.
-3. **Consent screen.** On the Google consent screen show the **client ID in the browser address bar** (the `client_id=` part of the URL) and read out both permissions listed: send email, and read-only access to Gmail. Show the app name "Scoutly" and the privacy and terms links.
+3. **Consent screen.** On the Google consent screen show the **client ID in the browser address bar** (the `client_id=` part of the URL) and read out the permission listed: send email on your behalf (and your email address). Show the app name "Scoutly" and the privacy and terms links.
 4. **Approve.** Click Allow. Show Scoutly confirming the connection.
 5. **Send.** Ask Scoutly for a draft, show the exact email, reply SEND, and show the email arriving in the Gmail Sent folder of the test account.
-6. **Reply detected.** From a second account, reply to that email. Show Scoutly telling the user that someone replied, and that follow-ups stop.
+6. **Follow-up, only with approval.** Explain that Scoutly cannot read the mailbox: about 4 working days later it asks on WhatsApp "Did they reply?". Show answering "No reply yet", the follow-up draft shown in the chat, SEND, and the follow-up arriving in the same thread in the Sent folder. (Move the clock or use a test thread; do not fake the screens.)
 7. **Disconnect.** Show sending DISCONNECT in the WhatsApp chat and Scoutly confirming. Then open the Google Account permissions page (`https://myaccount.google.com/permissions`) and show how Scoutly would be removed there.
-8. Say out loud, once, what each permission is used for and that only threads Scoutly sent are read.
+8. Say out loud, once, that the only Gmail permission is sending, that nothing is sent without SEND, and that Scoutly cannot read mail.
 
 Keep it under about five minutes. Do not edit out the consent screen or the address bar.
 
-## 5. gmail.readonly is a restricted scope
+## 5. Why there is no read scope
 
-- `gmail.readonly` is classified by Google as a **restricted** scope. `gmail.send` is **sensitive**. Restricted scopes need, besides the verification above, a security assessment by a Google-approved third party before the app can be used publicly by more than a small number of users, and the assessment is repeated on a schedule Google sets.
-- What this means for timing: plan for weeks to months, not days. Sensitive-scope review, restricted-scope review and the assessment each have their own wait, and Google may send questions that restart a step. The assessment costs money and engineering time; get quotes from the approved assessors Google lists. We do not have a figure and have not invented one.
-- Until verification and assessment finish, the app stays in Testing mode (a limited list of named test users, with tokens that expire quickly) or shows an "unverified app" warning with a user cap. Check Google's current rules for the exact limits.
-- Plan the launch around this: do not announce general availability of the Gmail connection before it is done. The waitlist and the rest of the site can go live earlier.
-- Check Google's current "Restricted scope verification" and "API Services User Data Policy" pages before you submit; they change.
+- `gmail.readonly` is a **restricted** scope: it needs a paid third-party security assessment and a much longer review. `gmail.send` is **sensitive** only. Scoutly dropped the read scope so verification needs no assessment.
+- Keep it that way: never request `gmail.readonly`, `gmail.compose` or `gmail.modify`. If a future feature needs to read mail, that is a new decision with its own review.
+- In Testing mode only listed test users can connect and refresh tokens expire after 7 days; a published but unverified app shows a warning screen. Check Google's current rules before you submit.
 
 ## 6. Pre-submit checklist
 
 - [ ] Production site live over HTTPS on the authorised domain, with `NEXT_PUBLIC_ENV=production` and `NEXT_PUBLIC_SITE_URL` set.
 - [ ] Home, `/privacy` and `/terms` load without login or redirects, are indexable and have the right canonical URL.
 - [ ] No `«PH:...»` placeholder remains on home, privacy, terms, data deletion or cookies (`LAUNCH=1 pnpm check:launch` in `apps/site`).
-- [ ] Legal entity, registered address, grievance officer, deletion response time, retention period, data processors, reply-text answer, governing law, effective date and security contact are filled in.
+- [ ] Legal entity, registered address, grievance officer, deletion response time, retention period, data processors, governing law, effective date and security contact are filled in.
 - [ ] The Limited Use statement on `/privacy` matches the text on Google's current API Services User Data Policy page.
 - [ ] A lawyer has reviewed the privacy policy and terms; the draft banner is removed only after that.
-- [ ] The privacy page names both scopes in plain words and by technical name, and explains each use.
+- [ ] The privacy page names `gmail.send` (and the email address) in plain words and by technical name, explains the use, and says Scoutly cannot read mail.
 - [ ] The home page shows a visible link to `/privacy` in its body.
 - [ ] App name is exactly `Scoutly` in Branding, page titles, header and legal pages.
 - [ ] 120 x 120 logo uploaded in Branding; support and developer emails are addresses you read.
 - [ ] Domain verified in Search Console (DNS TXT record in place).
-- [ ] Only the two scopes above are requested in the OAuth client and listed in the consent screen configuration.
+- [ ] Only the scopes above (`gmail.send`, `openid`, `email`) are requested in the OAuth client and listed in the consent screen configuration.
 - [ ] Scope justifications pasted and edited to match the code.
 - [ ] Demo video recorded as in section 4, uploaded to YouTube as Unlisted, link tested while logged out.
 - [ ] The DISCONNECT command in WhatsApp works and revokes the Gmail token.
 - [ ] The data deletion form has a production store and a named person who acts on requests within the stated time.
 - [ ] Gmail connection token is stored encrypted, as the privacy page says.
-- [ ] Budget and schedule for the third-party security assessment are agreed.

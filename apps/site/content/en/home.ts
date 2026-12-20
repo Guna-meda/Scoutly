@@ -18,9 +18,9 @@ export const features = {
 
 export const replies = {
   heading: 'Replies come to you',
-  notification: 'Priya replied to your note.',
+  notification: 'New email from Priya in your Gmail.',
   reply: 'Thanks for writing. Can you send two links to your work?',
-  note: 'Follow-ups stop the moment someone replies.',
+  note: 'Replies land in your own Gmail. Tell Scoutly, and the follow-ups stop.',
   deviceLabel: 'Notification and reply',
 } as const;
 
@@ -98,7 +98,7 @@ export const control = {
     },
     {
       title: 'It stops when it should.',
-      body: 'Follow-ups end on a reply, a bounce or an opt-out. At most two follow-ups.',
+      body: 'Scoutly asks before every follow-up, and you approve each one. At most two. Tell it someone replied, and it stops.',
     },
     {
       title: 'Delete your data.',
@@ -111,19 +111,16 @@ export const control = {
 export const gmail = {
   heading: 'How Scoutly uses your Gmail',
   intro:
-    'Scoutly connects to your Gmail only when you choose to. It asks Google for two permissions:',
+    'Scoutly connects to your Gmail only when you choose to. It asks Google for one Gmail permission:',
   permissions: [
     {
       title: 'Send',
-      body: 'To send the emails you approved, from your own account.',
-    },
-    {
-      title: 'Read, for Scoutly’s own threads',
-      body: 'Read-only access, used only for the email threads Scoutly itself sent. This lets Scoutly tell when someone replies, an email bounces or someone opts out, so it can stop follow-ups.',
+      body: 'To send the emails you approved, and the follow-ups you approved, from your own account.',
     },
   ],
   points: [
-    'Scoutly does not read any other mail.',
+    'Scoutly cannot read your mail. It does not see your inbox, your sent mail or the replies you get.',
+    'About 4 working days after an email goes out, Scoutly asks you on WhatsApp whether anyone replied. It writes a follow-up only if you say no, and sends it only after your SEND.',
     'Scoutly does not use your Gmail data for advertising and does not sell it.',
     'You can disconnect at any time.',
   ],
@@ -142,8 +139,8 @@ export const faq = {
   heading: 'Questions',
   items: [
     {
-      q: 'Is Scoutly live yet?',
-      a: 'Not yet. We are launching soon. Join the waitlist and we will email you the day we launch. Waitlist members also get free trials and early-member benefits.',
+      q: 'How do I start?',
+      a: 'Tap Chat on WhatsApp and say hi. Scoutly asks for your resume and takes it from there. Nothing is sent until you reply SEND.',
     },
     {
       q: 'How does Scoutly find startups?',
@@ -155,11 +152,11 @@ export const faq = {
     },
     {
       q: 'What does Scoutly do with my Gmail?',
-      a: 'You connect Gmail only when you choose to. Scoutly sends the emails you approved, from your own account, and reads only the threads it sent itself, to see replies, bounces and opt-outs. It reads no other mail. Send DISCONNECT in the chat to disconnect at any time.',
+      a: 'You connect Gmail only when you choose to. Scoutly asks Google only for permission to send, so it cannot read your mail. It sends the emails you approved, from your own account. Send DISCONNECT in the chat to disconnect at any time.',
     },
     {
-      q: 'What if a founder says stop?',
-      a: 'Follow-ups stop on any reply, a bounce or an opt-out. Scoutly does not keep nudging.',
+      q: 'What if a founder replies or says stop?',
+      a: 'Replies go straight to your Gmail. Tell Scoutly they replied or asked you to stop, and it ends the follow-ups to that person. It asks you before every follow-up anyway, and sends at most two.',
     },
     {
       q: 'Can I delete my data?',
@@ -170,25 +167,11 @@ export const faq = {
 } as const;
 
 export const join = {
-  heading: 'Scoutly is launching soon. Join the waitlist.',
-  lead: 'We are releasing Scoutly soon. Leave your email and we will write to you the day we launch. Everyone on the waitlist also gets free trials and early-member benefits.',
-  perksLabel: 'What you get for joining',
-  perks: [
-    'An email from us the moment Scoutly launches.',
-    'Free trials, before anyone else.',
-    'Early-member benefits.',
-  ],
-  emailLabel: 'Email',
-  consentLabel:
-    'I agree that Scoutly may email me about launch, early access, free trials and benefits. See the privacy page.',
-  consentLinkText: 'privacy page',
-  submit: 'Join the waitlist',
-  sending: 'Sending',
-  success: "You're on the list. We'll email you when Scoutly launches.",
-  error: "That didn't work. Please try again in a moment.",
-  rateLimited: 'Too many tries. Please wait a little and try again.',
-  invalidEmail: 'Enter a valid email address.',
-  consentRequired: 'Please tick the box to continue.',
+  heading: 'Start on WhatsApp.',
+  lead: 'Say hi to Scoutly on WhatsApp and send your resume. It finds startups that fit you and drafts each email. Nothing goes out until you reply SEND.',
+  button: 'Chat on WhatsApp',
+  /** Shown instead of the button when NEXT_PUBLIC_WHATSAPP_NUMBER is not set. */
+  notSet: 'The WhatsApp link is not set up yet.',
 } as const;
 
 export const deletion = {

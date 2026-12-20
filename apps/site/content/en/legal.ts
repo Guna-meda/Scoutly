@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL } from './contact';
+import { CONTACT_EMAIL, SUPPORT_EMAIL } from './contact';
 import { ph } from './ph';
 
 /**
@@ -36,7 +36,7 @@ const whatWeDo = [
   'You chat with Scoutly on WhatsApp. You send your resume or tell Scoutly about your work.',
   'Scoutly finds early-stage startups that fit you, using public sources only, and finds the right person to write to.',
   'Scoutly drafts a short email from facts you confirmed. Nothing is sent until you reply SEND. You can also EDIT or DISCARD.',
-  'Emails are sent from your own Gmail. Follow-ups stop on a reply, a bounce or an opt-out, and there are at most two.',
+  'Emails are sent from your own Gmail. Scoutly cannot read your mailbox. About 4 working days after an email goes out, it asks you on WhatsApp whether anyone replied, and drafts a follow-up only if you say no. Each follow-up is sent only after your SEND, and there are at most two.',
 ];
 
 export const privacy: LegalDoc = {
@@ -53,7 +53,6 @@ export const privacy: LegalDoc = {
         'What you send us on WhatsApp: your resume, your messages and the work details you confirm.',
         'Your email address and the Gmail connection you approve, so emails can go from your own account.',
         'Links you share, such as a portfolio or LinkedIn page: we read the public details on that page to build your profile.',
-        'For the waitlist: your email address, the consent text you saw and the time you agreed.',
       ],
     },
     {
@@ -72,19 +71,18 @@ export const privacy: LegalDoc = {
       subsections: [
         {
           heading: 'What Google user data we access',
-          paragraphs: ['Scoutly asks Google for two permissions.'],
+          paragraphs: ['Scoutly asks Google for one Gmail permission, and for your email address.'],
           bullets: [
-            'Send email from your account (technical name: gmail.send). Used by the feature that sends the emails you approved with SEND, from your own Gmail, and the follow-ups described above. It is needed because the email must go from your address.',
-            'Read-only access to Gmail (technical name: gmail.readonly). Scoutly uses it only on the email threads Scoutly itself sent. Used by the features that stop follow-ups and tell you about replies: it shows when someone replies, an email bounces or someone opts out. It is also how Scoutly checks whether a send went out after a crash, so it does not send twice or miss one.',
-            'Scoutly does not read any other mail. Google offers this permission as read-only access to Gmail as a whole, so the limit to threads Scoutly sent is a rule Scoutly follows in how it uses the access.',
+            'Send email from your account (technical name: gmail.send). Used by the feature that sends the emails you approved with SEND, from your own Gmail, and the follow-ups you approved the same way. It is needed because the email must go from your address. It does not let Scoutly read, list, change or delete anything in your mailbox.',
+            'Your email address (technical names: openid and email), so Scoutly knows which address the emails come from.',
+            'Scoutly does not ask for permission to read your mail. It cannot open your inbox, your sent mail or the replies you get. You tell Scoutly in the chat when someone replied, an email bounced or someone asked you to stop.',
           ],
         },
         {
           heading: 'How we use it',
           bullets: [
-            'To send the emails you approved.',
-            'To see replies, bounces and opt-outs in the threads Scoutly sent, and stop follow-ups when they happen.',
-            'To tell you on WhatsApp when someone replies.',
+            'To send the emails you approved, and the follow-ups you approved, from your own address and in the same email thread.',
+            'To know which Gmail address the emails come from.',
             'For nothing else.',
           ],
         },
@@ -99,7 +97,6 @@ export const privacy: LegalDoc = {
           heading: 'Who receives it',
           paragraphs: [
             `Services that process data for Scoutly: ${ph('data_processors')}.`,
-            `Reply text goes to our language model provider: ${ph('reply_text_to_llm_provider')}. If yes, it is used only to classify replies for your own account.`,
             'We do not sell Google user data and we do not share it for advertising.',
           ],
         },
@@ -134,7 +131,7 @@ export const privacy: LegalDoc = {
         {
           heading: 'What happens after you disconnect',
           paragraphs: [
-            `Scoutly can no longer send from or read your Gmail. Data Scoutly already stored is kept for the retention period above unless you ask us to delete it sooner using the data deletion request page. Retention: ${ph('retention_period')}.`,
+            `Scoutly can no longer send from your Gmail. Data Scoutly already stored is kept for the retention period above unless you ask us to delete it sooner using the data deletion request page. Retention: ${ph('retention_period')}.`,
           ],
         },
       ],
@@ -143,8 +140,7 @@ export const privacy: LegalDoc = {
       heading: 'What we use it for',
       bullets: [
         'To find startups that fit you and to draft emails you approve.',
-        'To keep follow-ups on the right thread and stop them when they should stop.',
-        'To email you about launch, early access, free trials and member benefits, only if you joined the waitlist.',
+        'To send the follow-ups you approved on the same email thread, and to stop them when you tell us someone replied or asked you to stop.',
       ],
     },
     {
@@ -226,6 +222,37 @@ export const terms: LegalDoc = {
   ],
 };
 
+export const contactPage: LegalDoc = {
+  title: 'Contact',
+  description: 'How to reach the people behind Scoutly.',
+  intro: 'Write to the address that fits, and we will reply by email.',
+  sections: [
+    {
+      heading: 'Help with Scoutly',
+      paragraphs: [`Write to ${SUPPORT_EMAIL}.`],
+      links: [{ label: SUPPORT_EMAIL, href: `mailto:${SUPPORT_EMAIL}` }],
+    },
+    {
+      heading: 'Privacy and your data',
+      paragraphs: [
+        `Write to ${CONTACT_EMAIL}. To delete your data, you can also use the data deletion request page.`,
+      ],
+      links: [
+        { label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
+        { label: 'Data deletion request', href: '/data-deletion' },
+      ],
+    },
+    {
+      heading: 'On WhatsApp',
+      paragraphs: ['For anything about a draft or an email, just message Scoutly in your chat.'],
+    },
+    {
+      heading: 'Who runs Scoutly',
+      paragraphs: [`Operator: ${ph('legal_entity')}.`],
+    },
+  ],
+};
+
 export const security: LegalDoc = {
   title: 'Security',
   description: 'How to report a security problem.',
@@ -295,9 +322,8 @@ export const dataDeletionPage = {
   deletedItems: [
     'Your resume, your WhatsApp messages and the work details you confirmed.',
     'Your email address and the stored Gmail connection.',
-    'Any waitlist record: your email address, the consent text you saw and the time you agreed.',
   ],
   deletedNote:
-    'Disconnecting Gmail stops Scoutly from sending and reading. It does not delete stored data by itself. Send a request below for that.',
+    'Disconnecting Gmail stops Scoutly from sending. It does not delete stored data by itself. Send a request below for that.',
   formHeading: 'Request deletion',
 };

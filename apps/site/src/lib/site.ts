@@ -8,6 +8,7 @@ export const sitemapPaths = [
   '/',
   '/privacy',
   '/terms',
+  '/contact',
   '/cookies',
   '/data-deletion',
   '/security',

@@ -4,7 +4,7 @@ import { CONTACT_EMAIL } from '@content/en/contact';
 
 export type SignupRecord = {
   email: string;
-  kind: 'waitlist' | 'deletion';
+  kind: 'deletion';
   consentVersion: string;
   details?: string;
   at: string;
@@ -20,7 +20,7 @@ export class FileStore implements WaitlistStore {
   constructor(private readonly dir = join(process.cwd(), '.data')) {}
   async add(record: SignupRecord): Promise<void> {
     await mkdir(this.dir, { recursive: true });
-    const file = record.kind === 'deletion' ? 'deletion.jsonl' : 'waitlist.jsonl';
+    const file = 'deletion.jsonl';
     await appendFile(join(this.dir, file), JSON.stringify(record) + '\n', 'utf8');
   }
 }
@@ -67,9 +67,8 @@ export class EmailNotifyStore implements WaitlistStore {
     private readonly from = 'Scoutly <onboarding@resend.dev>',
   ) {}
   async add(record: SignupRecord): Promise<void> {
-    const deletion = record.kind === 'deletion';
     const lines = [
-      deletion ? 'New data deletion request' : 'New waitlist signup',
+      'New data deletion request',
       '',
       `Email: ${record.email}`,
       `Time (UTC): ${record.at}`,
@@ -82,7 +81,7 @@ export class EmailNotifyStore implements WaitlistStore {
       body: JSON.stringify({
         from: this.from,
         to: [this.to],
-        subject: deletion ? 'Scoutly: data deletion request' : 'Scoutly: new waitlist signup',
+        subject: 'Scoutly: data deletion request',
         text: lines.join('\n'),
       }),
       signal: AbortSignal.timeout(8000),
