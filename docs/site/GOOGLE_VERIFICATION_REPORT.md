@@ -57,7 +57,7 @@ Searched the whole app, check scripts and allowlist for "LinkedIn" and "scrap": 
 - `effective_date` (all legal pages)
 - `security_contact` (security page)
 - Older placeholders unaffected by this task: `launch_date`, `pricing_*`, `analytics_provider`, `social_links`, `og_image_copy`, `verification_method`.
-- Also not supplied: support/contact email. The site already shows `meda.gunavathi25@gmail.com` (`content/en/contact.ts`), described there as owner-supplied; I used it for the Contact link. Confirm it.
+- Support/contact email: now the domain mailbox, `privacy@scoutlynow.in` for privacy and `support@scoutlynow.in` for help and refunds (`content/en/contact.ts`, owner-supplied 2026-12-20).
 - `NEXT_PUBLIC_SITE_URL` and the production domain.
 
 ## Claims the owner must confirm

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CONTACT_EMAIL } from './contact';
+import { CONTACT_EMAIL, SUPPORT_EMAIL } from './contact';
 import {
   control,
   dataDeletionPage,
@@ -10,6 +10,9 @@ import {
   global,
   replies,
   security,
+  refunds,
+  contactPage,
+  footer,
   stage,
   terms,
   hero,
@@ -97,5 +100,21 @@ describe('content', () => {
   it('the FAQ has at most six questions and no placeholder text', () => {
     expect(JSON.stringify(faq)).not.toContain('«PH:');
     expect(faq.items.length).toBeLessThanOrEqual(6);
+  });
+  it('refunds page: one-time passes, no auto-renew, refunds via the support address', () => {
+    const text = JSON.stringify(refunds);
+    expect(text).toContain('no subscription and nothing renews on its own');
+    expect(text).toContain(SUPPORT_EMAIL);
+    expect(text).not.toMatch(/cashfree|razorpay/i);
+  });
+  it('contact page lists the support and privacy addresses as mailto links', () => {
+    const hrefs = contactPage.sections.flatMap((s) => s.links ?? []).map((l) => l.href);
+    expect(hrefs).toContain(`mailto:${SUPPORT_EMAIL}`);
+    expect(hrefs).toContain(`mailto:${CONTACT_EMAIL}`);
+  });
+  it('footer links the refunds and contact pages', () => {
+    const hrefs = footer.legalLinks.map((l) => l.href);
+    expect(hrefs).toContain('/refunds');
+    expect(hrefs).toContain('/contact');
   });
 });

@@ -6,6 +6,8 @@ const routes = [
   { name: 'styleguide', path: '/styleguide' },
   { name: 'privacy', path: '/privacy' },
   { name: 'terms', path: '/terms' },
+  { name: 'refunds', path: '/refunds' },
+  { name: 'contact', path: '/contact' },
   { name: 'cookies', path: '/cookies' },
   { name: 'data-deletion', path: '/data-deletion' },
   { name: 'security', path: '/security' },

@@ -9,7 +9,7 @@ Scopes requested:
 | `https://www.googleapis.com/auth/gmail.send` | Send email on your behalf | Sensitive |
 | `openid`, `email` | Your email address | Non-sensitive |
 
-Send-only since 2026-12-20 (backend ADR-0016 and ADR-0018): Scoutly never requests `gmail.readonly`, `gmail.compose` or any other read scope. The backend keeps `GMAIL_READ_ENABLED=false`.
+Send-only since 2026-12-20 (backend ADR-0016 and ADR-0019): Scoutly never requests `gmail.readonly`, `gmail.compose` or any other read scope. The backend keeps `GMAIL_READ_ENABLED=false`.
 
 ## 1. What to enter in Google Auth Platform > Branding
 
