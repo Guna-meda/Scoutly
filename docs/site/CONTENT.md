@@ -73,19 +73,19 @@ Beat 3: "Draft for Priya at Fernway · email verified · sample"
 >
 > Thanks, Aarav
 
-Quick replies: SEND · EDIT · DISCARD. After SEND: "Sent from your own Gmail. I follow up on day 4 to 5 and day 12 to 14, and stop the moment anyone replies."
+Quick replies: SEND · EDIT · DISCARD. After SEND: "Sent from your own Gmail. I'll ask in 4 working days if they replied, and follow up only if you say so."
 
 Email format rules (the sample obeys them; so must any new sample): first-name greeting, three short paragraphs of at most two lines, one blank line between them, about 60 to 90 words, one easy ask, no placeholders, only facts the user confirmed.
 
 ## 3b. How Scoutly uses your Gmail (home, last section before the footer; anchor `#gmail`)
 
-Plain words, for users and for Google OAuth verification. Two permissions: send the emails you approved from your own account, and read-only access used only for the threads Scoutly itself sent (to see replies, bounces and opt-outs and stop follow-ups). No other mail is read. No advertising use, no selling. Disconnect any time. Links to `/privacy#google-user-data`. Copy lives in `content/en/home.ts` (`gmail`).
+Plain words, for users and for Google OAuth verification. Send-only since 2026-12-20: one Gmail permission, send the emails (and follow-ups) you approved from your own account. Scoutly cannot read mail. About 4 working days after a send it asks the user on WhatsApp whether anyone replied, and drafts a follow-up only on "no", sent only after SEND. Never say or imply that Scoutly sees, detects or tracks replies. No advertising use, no selling. Disconnect any time. Links to `/privacy#google-user-data`. Copy lives in `content/en/home.ts` (`gmail`).
 
 ## 4. Replies come to you (optional beat 4)
 
-- Notification: "Priya replied to your note." (sample)
+- Notification: "New email from Priya in your Gmail." (sample; it is Gmail's notification, not Scoutly's)
 - Reply text (sample): "Thanks for writing. Can you send two links to your work?"
-- Note: Follow-ups stop the moment someone replies.
+- Note: Replies land in your own Gmail. Tell Scoutly, and the follow-ups stop.
 
 ## 5. How it finds the right person
 
@@ -114,7 +114,7 @@ Plain words, for users and for Google OAuth verification. Two permissions: send 
   1. **You approve every email.** Nothing goes out unseen. Reply SEND, EDIT or DISCARD.
   2. **It sends from your Gmail.** Replies come straight to you.
   3. **Public information only.** Scoutly does not read private data.
-  4. **It stops when it should.** Follow-ups end on a reply, a bounce or an opt-out. At most two follow-ups.
+  4. **It stops when it should.** Scoutly asks before every follow-up, and you approve each one. At most two. Tell it someone replied, and it stops.
   5. **Delete your data.** Ask, and we delete it. *(response time: «PH:deletion_sla»)*
   6. **Nothing invented.** Every claim comes from facts you confirmed.
 - Link: Read the privacy page
@@ -130,8 +130,8 @@ Reworked on 2026-12-03 at the owner's request: at most six questions, no placeho
 1. **Is Scoutly live yet?** Not yet. Launching soon. Join the waitlist; waitlist members get free trials and early-member benefits.
 2. **How does Scoutly find startups?** Public information: careers pages, funding news, founder posts. Includes startups with no open role.
 3. **Will Scoutly send emails without asking me?** No. You see the exact draft first. Nothing is sent until you reply SEND.
-4. **What does Scoutly do with my Gmail?** Connected only by choice. Sends approved emails from your own account, reads only the threads it sent. DISCONNECT any time.
-5. **What if a founder says stop?** Follow-ups stop on any reply, a bounce or an opt-out.
+4. **What does Scoutly do with my Gmail?** Connected only by choice. Asks only for permission to send, so it cannot read your mail. Sends approved emails from your own account. DISCONNECT any time.
+5. **What if a founder replies or says stop?** Replies go to your Gmail. Tell Scoutly, and it ends the follow-ups to that person. It asks before every follow-up anyway, at most two.
 6. **Can I delete my data?** Yes, via the data deletion request page. No placeholder text in FAQ answers.
 
 ## 10. Closing call and waitlist

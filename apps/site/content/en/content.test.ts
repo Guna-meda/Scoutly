@@ -2,11 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { CONTACT_EMAIL } from './contact';
 import {
   control,
+  dataDeletionPage,
   faq,
   flags,
   gmail,
   privacy,
   global,
+  replies,
+  security,
+  stage,
+  terms,
   hero,
   nav,
   ph,
@@ -55,9 +60,28 @@ describe('content', () => {
     );
     const text = JSON.stringify(section);
     expect(text).toContain('gmail.send');
-    expect(text).toContain('gmail.readonly');
+    expect(text).toContain('Scoutly does not ask for permission to read your mail.');
+    expect(text).not.toMatch(/gmail\.readonly|two permissions/);
     expect(text).toContain('DISCONNECT');
     expect(gmail.linkHref).toBe('/privacy#google-user-data');
+  });
+  it('send-only Gmail: no page says Scoutly reads mail, sees replies or tells you when someone replies', () => {
+    const all = JSON.stringify([
+      faq,
+      privacy,
+      gmail,
+      control,
+      replies,
+      terms,
+      security,
+      dataDeletionPage,
+      stage,
+    ]);
+    expect(all).not.toMatch(
+      /gmail\.readonly|read-only access|reads only the threads|see replies|sees replies|tell(s)? (you )?when someone replies|tells? you about replies|stop the moment (someone|anyone) replies|day 12 to 14/i,
+    );
+    expect(gmail.permissions).toHaveLength(1);
+    expect(JSON.stringify(gmail)).toContain('asks you on WhatsApp whether anyone replied');
   });
   it('privacy lists link sharing under What we collect', () => {
     const collect = privacy.sections.find((s) => s.heading === 'What we collect');
