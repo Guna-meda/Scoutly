@@ -4,16 +4,13 @@ import { Section } from '../layout/Section';
 import { Body, BodyL, H2, H3 } from '../ui/Text';
 import type { ReactNode } from 'react';
 
-/** Shared layout for legal pages: draft banner, title, effective date, sections. */
+/** Shared layout for legal pages: title, effective date, sections. */
 export function LegalPage({ doc, children }: { doc: LegalDoc; children?: ReactNode }) {
   return (
     <Section as="div" className="legal">
-      <p className="legal-banner" role="note">
-        {legalCommon.banner}
-      </p>
       <H2 as="h1">{doc.title}</H2>
       <Body as="p" className="legal-meta">
-        {legalCommon.effectiveLabel}: <span data-placeholder="true">{legalCommon.effective}</span>
+        {legalCommon.effectiveLabel}: {legalCommon.effective}
       </Body>
       <BodyL as="p" className="legal-intro">
         {doc.intro}

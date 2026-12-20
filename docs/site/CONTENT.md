@@ -20,7 +20,6 @@ Status: **draft copy for owner review.** Every line follows the voice rules belo
 - Secondary: **Chat on WhatsApp**
 - Nav (header and phone menu): How it works · FAQ · Contact (mailto the contact email). Privacy and Terms are in the footer.
 - Footer disclaimer: **Scoutly is not affiliated with WhatsApp or Meta.**
-- Footer draft-law note (legal pages only): *Draft, pending lawyer review.*
 
 ## 1. Hero
 
@@ -142,7 +141,7 @@ Reworked on 2026-12-03 at the owner's request: at most six questions, no placeho
 
 ## 11. Footer
 
-Legal links (Privacy, Terms, Contact, Cookie preferences, Data deletion request, Security) · Contact `privacy@scoutlynow.in` · Language note: "English for now. More languages later." · Not affiliated with WhatsApp or Meta.
+Legal links (Privacy, Terms, Contact, Data deletion request) · Contact `privacy@scoutlynow.in` · Language note: "English for now. More languages later." · Not affiliated with WhatsApp or Meta.
 
 ## Placeholder list
 
