@@ -1,4 +1,5 @@
 import { ph } from './ph';
+import { LEGAL_FACTS } from './legal-facts';
 
 /** Home page copy beyond the hero and stage. Source: docs/site/CONTENT.md sections 1 to 10. */
 
@@ -188,7 +189,7 @@ export const deletion = {
   rateLimited: 'Too many tries. Please wait a little and try again.',
   invalidEmail: 'Enter a valid email address.',
   consentRequired: 'Please tick the box to continue.',
-  slaLine: `Response time: ${ph('deletion_sla')}`,
+  slaLine: `Response time: ${LEGAL_FACTS.deletionTime}.`,
 } as const;
 
 export const teams = {

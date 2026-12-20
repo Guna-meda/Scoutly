@@ -9,9 +9,10 @@ import {
   privacy,
   global,
   replies,
-  security,
   contactPage,
+  deletion,
   footer,
+  legalCommon,
   stage,
   terms,
   hero,
@@ -75,7 +76,6 @@ describe('content', () => {
       control,
       replies,
       terms,
-      security,
       dataDeletionPage,
       stage,
     ]);
@@ -108,5 +108,26 @@ describe('content', () => {
   it('footer links the contact page', () => {
     const hrefs = footer.legalLinks.map((l) => l.href);
     expect(hrefs).toContain('/contact');
+  });
+  it('legal pages carry no draft badge and no placeholders', () => {
+    const all = JSON.stringify([
+      legalCommon,
+      privacy,
+      terms,
+      contactPage,
+      dataDeletionPage,
+      deletion,
+    ]);
+    expect(all).not.toContain('«PH:');
+    expect(all).not.toMatch(/lawyer|pending .*review|draft, pending/i);
+    expect(legalCommon.effective).toBe('20 December 2026');
+  });
+  it('footer links only the pages that exist', () => {
+    expect(footer.legalLinks.map((l) => l.href)).toEqual([
+      '/privacy',
+      '/terms',
+      '/contact',
+      '/data-deletion',
+    ]);
   });
 });

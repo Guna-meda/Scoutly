@@ -9,13 +9,5 @@ export { placeholders } from './placeholders';
 export { ph, isPlaceholderValue } from './ph';
 export * from './schema';
 export * from './home';
-export {
-  privacy,
-  terms,
-  contactPage,
-  security,
-  cookies,
-  legalCommon,
-  dataDeletionPage,
-} from './legal';
+export { privacy, terms, contactPage, legalCommon, dataDeletionPage } from './legal';
 export type { LegalDoc, LegalSection, LegalBody, LegalLink } from './legal';

@@ -7,15 +7,14 @@ Next.js App Router, TypeScript strict, static prerender for every page by defaul
 | Route | Page | Notes |
 |---|---|---|
 | `/` | Home | Sections 1 to 11 below |
-| `/privacy` | Privacy policy | DPDP-aware, with a "Google user data" section (`#google-user-data`). Draft, pending lawyer review |
-| `/terms` | Terms | Draft, pending lawyer review |
-| `/cookies` | Cookie preferences | Shows the consent state and lets users change it |
+| `/privacy` | Privacy policy | DPDP-aware, with a "Google user data" section (`#google-user-data`) |
+| `/terms` | Terms | |
+| `/contact` | Contact | support@ and privacy@scoutlynow.in |
 | `/data-deletion` | Data deletion request | Form (email, what to delete). Same-origin, JSON only, honeypot, rate limits |
-| `/security` | Security and responsible disclosure | Contact `«PH:security_contact»` |
 | `/not-found` | 404 | Friendly, with a link home and the WhatsApp button |
 | `/sitemap.xml`, `/robots.txt` | Generated | Production indexable; staging `noindex` |
 
-Legal pages carry a visible banner: "Draft, pending lawyer review." Do not present them as final.
+Since 2026-12-20 the site keeps only the pages Gmail verification needs (home, privacy, terms, contact, data deletion). The security and cookie pages and the draft banner were removed; the site loads no analytics and sets no tracking cookies. Legal facts (operator, dates, retention, processors) live in `apps/site/content/en/legal-facts.ts`.
 
 ## 2. Home page sections (order)
 

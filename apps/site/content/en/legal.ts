@@ -1,5 +1,5 @@
 import { CONTACT_EMAIL, SUPPORT_EMAIL } from './contact';
-import { ph } from './ph';
+import { LEGAL_FACTS as F } from './legal-facts';
 
 /**
  * Plain-language drafts that describe only what the product does (docs/site/CONTENT.md).
@@ -26,9 +26,8 @@ export type LegalDoc = {
 };
 
 export const legalCommon = {
-  banner: 'Draft, pending lawyer review.',
   effectiveLabel: 'Effective date',
-  effective: ph('effective_date'),
+  effective: F.effectiveDate,
   backHome: 'Back to home',
 };
 
@@ -88,15 +87,12 @@ export const privacy: LegalDoc = {
         },
         {
           heading: 'How it is stored and protected',
-          paragraphs: [
-            'Your Gmail connection token is stored encrypted.',
-            `Other storage and protection details: ${ph('gmail_storage_details')}.`,
-          ],
+          paragraphs: ['Your Gmail connection token is stored encrypted.', `${F.gmailStorage}.`],
         },
         {
           heading: 'Who receives it',
           paragraphs: [
-            `Services that process data for Scoutly: ${ph('data_processors')}.`,
+            `${F.gmailRecipients}.`,
             'We do not sell Google user data and we do not share it for advertising.',
           ],
         },
@@ -111,8 +107,8 @@ export const privacy: LegalDoc = {
         {
           heading: 'How long we keep it, and deletion',
           paragraphs: [
-            `Retention period: ${ph('retention_period')}.`,
-            `You can ask us to delete your data at any time using the data deletion request page. Deletion requests are answered within: ${ph('deletion_sla')}.`,
+            `Retention: ${F.retention}.`,
+            `You can ask us to delete your data at any time using the data deletion request page. Deletion requests: ${F.deletionTime}.`,
           ],
         },
         {
@@ -131,7 +127,7 @@ export const privacy: LegalDoc = {
         {
           heading: 'What happens after you disconnect',
           paragraphs: [
-            `Scoutly can no longer send from your Gmail. Data Scoutly already stored is kept for the retention period above unless you ask us to delete it sooner using the data deletion request page. Retention: ${ph('retention_period')}.`,
+            `Scoutly can no longer send from your Gmail. Data Scoutly already stored is kept for the retention period above unless you ask us to delete it sooner using the data deletion request page. Retention: ${F.retention}.`,
           ],
         },
       ],
@@ -154,27 +150,27 @@ export const privacy: LegalDoc = {
     },
     {
       heading: 'Who handles your data',
-      paragraphs: [`Services that process data for Scoutly: ${ph('data_processors')}.`],
+      paragraphs: [`Services that process data for Scoutly: ${F.processors}.`],
     },
     {
       heading: 'How long we keep it',
-      paragraphs: [`Retention period: ${ph('retention_period')}.`],
+      paragraphs: [`Retention: ${F.retention}.`],
     },
     {
       heading: 'Your choices',
       bullets: [
         'Ask us to delete your data at any time using the data deletion request page.',
-        'Change your cookie and analytics choice on the cookie preferences page.',
+        'This site sets no advertising or tracking cookies and loads no analytics.',
         'Ask questions or raise a complaint with our grievance officer.',
       ],
     },
     {
       heading: 'Who we are and how to reach us',
       paragraphs: [
-        `Operator: ${ph('legal_entity')}.`,
-        `Grievance officer: ${ph('grievance_officer')}.`,
+        `Operator: ${F.operator}.`,
+        `Grievance officer: ${F.grievanceOfficer}.`,
         `Contact: ${CONTACT_EMAIL}.`,
-        `Deletion requests are answered within: ${ph('deletion_sla')}.`,
+        `Deletion requests: ${F.deletionTime}.`,
       ],
     },
   ],
@@ -214,10 +210,7 @@ export const terms: LegalDoc = {
     },
     {
       heading: 'The legal details',
-      paragraphs: [
-        `Operator: ${ph('legal_entity')}.`,
-        `Governing law and courts: ${ph('governing_law')}.`,
-      ],
+      paragraphs: [`Operator: ${F.operator}.`, `Governing law: ${F.governingLaw}.`],
     },
   ],
 };
@@ -248,60 +241,9 @@ export const contactPage: LegalDoc = {
     },
     {
       heading: 'Who runs Scoutly',
-      paragraphs: [`Operator: ${ph('legal_entity')}.`],
+      paragraphs: [`Operator: ${F.operator}.`],
     },
   ],
-};
-
-export const security: LegalDoc = {
-  title: 'Security',
-  description: 'How to report a security problem.',
-  intro:
-    'If you find a security problem in Scoutly or this site, please tell us first so we can fix it.',
-  sections: [
-    {
-      heading: 'Report a problem',
-      paragraphs: [
-        `Write to ${ph('security_contact')} with what you found and how to reproduce it.`,
-        'Please give us reasonable time to fix it before sharing details publicly.',
-      ],
-    },
-    {
-      heading: 'What helps',
-      bullets: [
-        'Do not access, change or delete other people’s data.',
-        'Do not run attacks that slow the service down for others.',
-        'Tell us the page or step where it happens.',
-      ],
-    },
-    {
-      heading: 'How we handle your data',
-      bullets: [
-        'Emails go from your own Gmail, and only after you reply SEND.',
-        'We use public sources only.',
-        'You can ask us to delete your data at any time.',
-      ],
-    },
-  ],
-};
-
-export const cookies = {
-  title: 'Cookie preferences',
-  description: 'See and change your cookie and analytics choice.',
-  intro:
-    'This site sets no advertising or tracking cookies. Optional, privacy-friendly analytics load only if you agree, and only once a provider is set up.',
-  stateLabel: 'Your choice now:',
-  states: {
-    granted: 'Analytics allowed',
-    denied: 'Analytics declined',
-    unset: 'No choice yet (nothing optional is loaded)',
-  },
-  accept: 'Allow analytics',
-  decline: 'Decline analytics',
-  saved: 'Saved on this device.',
-  storageNote: 'Your choice is stored in this browser only.',
-  providerLine: `Analytics provider: ${ph('analytics_provider')}.`,
-  unavailable: 'Your browser does not allow saving this choice. Nothing optional is loaded.',
 };
 
 export const dataDeletionPage = {

@@ -7,7 +7,6 @@ import { Header } from '@/components/shell/Header';
 import { HeaderBehavior } from '@/components/shell/HeaderBehavior';
 import { MobileMenu } from '@/components/shell/MobileMenu';
 import { SkipLink } from '@/components/shell/SkipLink';
-import { ConsentAnalytics } from '@/components/legal/ConsentAnalytics';
 import { pageMetadata } from '@/lib/metadata';
 import '@/styles/globals.css';
 
@@ -40,7 +39,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
-        <ConsentAnalytics />
         <FloatingCta
           label={global.primaryButton}
           helpLabel={global.helpLabel}

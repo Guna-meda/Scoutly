@@ -7,9 +7,7 @@ const routes = [
   { name: 'privacy', path: '/privacy' },
   { name: 'terms', path: '/terms' },
   { name: 'contact', path: '/contact' },
-  { name: 'cookies', path: '/cookies' },
   { name: 'data-deletion', path: '/data-deletion' },
-  { name: 'security', path: '/security' },
   { name: '404', path: '/this-page-does-not-exist', status: 404 },
 ];
 const widths = [375, 1280] as const;

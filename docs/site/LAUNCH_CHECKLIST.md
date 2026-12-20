@@ -30,7 +30,7 @@ Run `pnpm check:launch` in `apps/site`. It fails while any `«PH:key»` remains 
 - The buttons open the bot's number 918904569559 by default. Set `NEXT_PUBLIC_WHATSAPP_NUMBER` only if the bot moves to another number.
 - Deletion request storage: set `WAITLIST_STORE=webhook` and the Google Sheet receiver in `WAITLIST_SETUP.md`. Without it the form errors in production. The rate limiter is in memory and per instance; use a shared store when running more than one instance. Set `RATE_LIMIT_SALT`.
 - Someone must read the deletion requests and act on them within the promised time.
-- Lawyer review of privacy, terms, cookies, consent text and the draft banner (then remove "Draft, pending lawyer review.").
+- Optional: a lawyer review of privacy and terms (the draft banner was removed on 2026-12-20).
 - Analytics choice (default: none).
 - WhatsApp brand guidelines if the WhatsApp name or logo is shown in the call to action.
 - `src/app/icon.svg` is the favicon and the Organization logo; replace if a final logo exists.
@@ -43,6 +43,5 @@ Run `pnpm check:launch` in `apps/site`. It fails while any `«PH:key»` remains 
 - [ ] Phone check on a real Android device (360 to 412 wide): stage pins, controls reachable, no clipping.
 - [ ] Tap Chat on WhatsApp on a phone and a laptop and check it opens the bot's chat.
 - [ ] Submit the deletion form end to end, including a duplicate and a rate-limit hit.
-- [ ] Cookie preferences: change choice, reload, choice persists; nothing loads without consent.
 - [ ] Keyboard pass and a screen-reader pass of home, FAQ and forms.
 - [ ] Share preview of `/` renders the Open Graph image.
