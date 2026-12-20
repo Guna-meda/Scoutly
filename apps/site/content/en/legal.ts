@@ -53,7 +53,6 @@ export const privacy: LegalDoc = {
         'What you send us on WhatsApp: your resume, your messages and the work details you confirm.',
         'Your email address and the Gmail connection you approve, so emails can go from your own account.',
         'Links you share, such as a portfolio or LinkedIn page: we read the public details on that page to build your profile.',
-        'For the waitlist: your email address, the consent text you saw and the time you agreed.',
       ],
     },
     {
@@ -142,7 +141,6 @@ export const privacy: LegalDoc = {
       bullets: [
         'To find startups that fit you and to draft emails you approve.',
         'To send the follow-ups you approved on the same email thread, and to stop them when you tell us someone replied or asked you to stop.',
-        'To email you about launch, early access, free trials and member benefits, only if you joined the waitlist.',
       ],
     },
     {
@@ -293,7 +291,6 @@ export const dataDeletionPage = {
   deletedItems: [
     'Your resume, your WhatsApp messages and the work details you confirmed.',
     'Your email address and the stored Gmail connection.',
-    'Any waitlist record: your email address, the consent text you saw and the time you agreed.',
   ],
   deletedNote:
     'Disconnecting Gmail stops Scoutly from sending. It does not delete stored data by itself. Send a request below for that.',

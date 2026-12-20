@@ -30,7 +30,7 @@ export const globalSchema = z.object({
   siteName: nonEmpty,
   homeLinkLabel: nonEmpty,
   primaryButton: nonEmpty,
-  /** Where every try-the-product button goes: the waitlist form. */
+  /** Where every try-the-product button goes: the WhatsApp chat (content/en/whatsapp.ts), or #join when no number is set. */
   ctaHref: nonEmpty,
   secondaryButton: nonEmpty,
   nav: z.object({
@@ -107,7 +107,6 @@ export type HeroContent = z.infer<typeof heroSchema>;
 export const flagsSchema = z.object({
   pricing: z.boolean(),
   repliesBeat: z.boolean(),
-  waitlist: z.boolean(),
 });
 export type Flags = z.infer<typeof flagsSchema>;
 

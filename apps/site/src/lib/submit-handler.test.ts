@@ -10,7 +10,7 @@ beforeEach(() => {
 
 let n = 0;
 const req = (body: unknown, headers: Record<string, string> = {}) =>
-  new Request('http://localhost/api/waitlist', {
+  new Request('http://localhost/api/data-deletion', {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
@@ -21,33 +21,33 @@ const req = (body: unknown, headers: Record<string, string> = {}) =>
     body: JSON.stringify(body),
   });
 
-describe('waitlist handler', () => {
+describe('deletion request handler', () => {
   it('stores a valid signup', async () => {
-    const r = await handleSubmit(req({ email: 'A@b.co', consent: true, company: '' }), 'waitlist');
+    const r = await handleSubmit(req({ email: 'A@b.co', consent: true, company: '' }), 'deletion');
     expect(r.status).toBe(200);
     expect(saved[0]?.email).toBe('a@b.co');
   });
   it('requires consent', async () => {
-    const r = await handleSubmit(req({ email: 'a@b.co', consent: false }), 'waitlist');
+    const r = await handleSubmit(req({ email: 'a@b.co', consent: false }), 'deletion');
     expect(r.status).toBe(400);
     expect(saved).toHaveLength(0);
   });
   it('honeypot returns success but stores nothing', async () => {
-    const r = await handleSubmit(req({ email: 'a@b.co', consent: true, company: 'x' }), 'waitlist');
+    const r = await handleSubmit(req({ email: 'a@b.co', consent: true, company: 'x' }), 'deletion');
     expect(r.status).toBe(200);
     expect(saved).toHaveLength(0);
   });
   it('rejects wrong content type and cross-origin', async () => {
     const wrongType = req({}, { 'content-type': 'text/plain' });
-    expect((await handleSubmit(wrongType, 'waitlist')).status).toBe(415);
+    expect((await handleSubmit(wrongType, 'deletion')).status).toBe(415);
     const cross = req({}, { origin: 'https://other.example' });
-    expect((await handleSubmit(cross, 'waitlist')).status).toBe(403);
+    expect((await handleSubmit(cross, 'deletion')).status).toBe(403);
   });
   it('rate limits the same email', async () => {
     const codes: number[] = [];
     for (let i = 0; i < 5; i++)
       codes.push(
-        (await handleSubmit(req({ email: 'same@b.co', consent: true }), 'waitlist')).status,
+        (await handleSubmit(req({ email: 'same@b.co', consent: true }), 'deletion')).status,
       );
     expect(codes).toContain(429);
   });
@@ -60,7 +60,7 @@ describe('when the store is down or missing', () => {
         throw new Error('down');
       },
     });
-    const r = await handleSubmit(req({ email: 'z@b.co', consent: true }), 'waitlist');
+    const r = await handleSubmit(req({ email: 'z@b.co', consent: true }), 'deletion');
     expect(r.status).toBe(500);
   });
 });

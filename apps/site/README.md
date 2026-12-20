@@ -70,7 +70,7 @@ All user-facing copy lives in `content/en/*.ts`, validated by zod schemas in `co
 - **Change copy:** edit the file in `content/en/` (for example `hero.ts`). No component edit is needed.
 - **Add content:** add the field to the schema in `schema.ts`, set it in the content file, then read it from `@content/en` in a component.
 - **Placeholders:** values not supplied by the owner use `ph('key')`, which returns the visible marker `«PH:key»`. Keys are typed (`PlaceholderKey`), so a typo is a compile error. `check:placeholders` lists them. To fill one, replace `ph('key')` in `content/en/placeholders.ts` with the real value. `check:launch` fails until none remain.
-- **Flags:** `content/en/flags.ts` (`pricing: false`, `repliesBeat: true`, `waitlist: true`).
+- **Flags:** `content/en/flags.ts` (`pricing: false`, `repliesBeat: true`). The waitlist was removed on 2026-12-20: every call to action opens the WhatsApp chat (`content/en/whatsapp.ts`, env `NEXT_PUBLIC_WHATSAPP_NUMBER`).
 
 ## Tokens
 
@@ -80,6 +80,6 @@ All user-facing copy lives in `content/en/*.ts`, validated by zod schemas in `co
 
 linkinator: pure Node (no binary to install on Windows or CI), crawls a local `next start` server, and lets the script classify internal versus external failures.
 
-## Waitlist storage
+## Deletion request storage (env names still say WAITLIST)
 
-`POST /api/waitlist` and `POST /api/data-deletion` write through `WaitlistStore` (`src/lib/waitlist-store.ts`). The shipped implementation appends to `.data/*.jsonl` (git-ignored) and is for development only. Production needs a real store once hosting is chosen. The rate limiter (`src/lib/rate-limit.ts`) is in memory, so limits are per server instance.
+`POST /api/data-deletion` writes through `WaitlistStore` (`src/lib/waitlist-store.ts`). The shipped implementation appends to `.data/*.jsonl` (git-ignored) and is for development only. Production needs a real store once hosting is chosen. The rate limiter (`src/lib/rate-limit.ts`) is in memory, so limits are per server instance.

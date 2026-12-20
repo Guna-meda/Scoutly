@@ -1,11 +1,12 @@
 import { globalSchema } from './schema';
+import { WHATSAPP_HREF } from './whatsapp';
 
 export const global = globalSchema.parse({
   siteName: 'Scoutly',
   homeLinkLabel: 'Scoutly home',
-  primaryButton: 'Join the waitlist',
-  ctaHref: '/#join',
-  secondaryButton: 'Join the waitlist',
+  primaryButton: 'Chat on WhatsApp',
+  ctaHref: WHATSAPP_HREF ?? '/#join',
+  secondaryButton: 'Chat on WhatsApp',
   nav: {
     howItWorks: 'How it works',
     faq: 'FAQ',

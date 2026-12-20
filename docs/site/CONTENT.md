@@ -16,8 +16,8 @@ Status: **draft copy for owner review.** Every line follows the voice rules belo
 ## Global
 
 - Site name: Scoutly
-- Primary button: **Join the waitlist** (links to `/#join`). Every try-the-product button goes there until launch.
-- Secondary: **Join the waitlist**
+- Primary button: **Chat on WhatsApp** (opens `https://wa.me/<NEXT_PUBLIC_WHATSAPP_NUMBER>?text=Hi%20Scoutly`; falls back to `/#join` when the number is not set). Every try-the-product button goes there. The waitlist was removed on 2026-12-20.
+- Secondary: **Chat on WhatsApp**
 - Nav (header and phone menu): How it works · FAQ · Contact (mailto the contact email). Privacy and Terms are in the footer.
 - Footer disclaimer: **Scoutly is not affiliated with WhatsApp or Meta.**
 - Footer draft-law note (legal pages only): *Draft, pending lawyer review.*
@@ -27,7 +27,7 @@ Status: **draft copy for owner review.** Every line follows the voice rules belo
 - Eyebrow: A talent agent on WhatsApp
 - H1: **We find startups that fit you. We write the email. You click SEND.**
 - Lead: Scoutly finds early-stage startups that fit you, finds the right person to write to, and drafts a short email from your own work. Nothing goes out until you reply SEND.
-- Button: Join the waitlist
+- Button: Chat on WhatsApp
 - Small line under the button: No emails sent without your SEND.
 - Device caption (hero loop): Sample conversation
 
@@ -127,20 +127,18 @@ Plain words, for users and for Google OAuth verification. Send-only since 2026-1
 
 Reworked on 2026-12-03 at the owner's request: at most six questions, no placeholders. Do not add more. The LinkedIn question stays removed (its answer was false). Do not add back the earlier dropped ones (follow-up count, who it writes to, made-up claims, company types, email length, WhatsApp affiliation) without asking. The footer still carries the "not affiliated" line.
 
-1. **Is Scoutly live yet?** Not yet. Launching soon. Join the waitlist; waitlist members get free trials and early-member benefits.
+1. **How do I start?** Tap Chat on WhatsApp and say hi. Scoutly asks for your resume. Nothing is sent until you reply SEND.
 2. **How does Scoutly find startups?** Public information: careers pages, funding news, founder posts. Includes startups with no open role.
 3. **Will Scoutly send emails without asking me?** No. You see the exact draft first. Nothing is sent until you reply SEND.
 4. **What does Scoutly do with my Gmail?** Connected only by choice. Asks only for permission to send, so it cannot read your mail. Sends approved emails from your own account. DISCONNECT any time.
 5. **What if a founder replies or says stop?** Replies go to your Gmail. Tell Scoutly, and it ends the follow-ups to that person. It asks before every follow-up anyway, at most two.
 6. **Can I delete my data?** Yes, via the data deletion request page. No placeholder text in FAQ answers.
 
-## 10. Closing call and waitlist
+## 10. Closing call
 
-- H2: **Send your resume. See your matches.**
-- H2: **Scoutly is launching soon. Join the waitlist.** Lead says we release soon, we email on launch day, and waitlist members get free trials and early-member benefits (no numbers or dates until the owner decides them).
-- Form: email field, label "Email", button "Join the waitlist"
-- Consent text (checkbox, required): "I agree that Scoutly may email me about launch, early access, free trials and benefits. See the privacy page." *(lawyer to confirm)*
-- Success: "You're on the list." Error: "That didn't work. Please try again in a moment."
+- H2: **Start on WhatsApp.** Lead: say hi to Scoutly on WhatsApp and send your resume; it finds startups and drafts each email; nothing goes out until you reply SEND.
+- One button: **Chat on WhatsApp**. Without `NEXT_PUBLIC_WHATSAPP_NUMBER` the section says the WhatsApp link is not set up yet.
+- Section id stays `join` (the floating pill steps aside while it is on screen).
 
 ## 11. Footer
 

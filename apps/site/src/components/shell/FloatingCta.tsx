@@ -14,7 +14,7 @@ type Props = {
 };
 
 /**
- * Floating "Join the waitlist" pill plus the help bubble. The pill slides away and becomes inert
+ * Floating "Chat on WhatsApp" pill plus the help bubble. The pill slides away and becomes inert
  * while an element with id="join" is on screen; with no #join on the page it stays.
  */
 export function FloatingCta({ label, helpLabel, href }: Props) {

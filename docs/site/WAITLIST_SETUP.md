@@ -1,3 +1,5 @@
+> **2026-12-20:** the waitlist is removed; every button opens the WhatsApp chat. This store now only receives data deletion requests (`POST /api/data-deletion`). The env names keep the WAITLIST prefix so existing settings keep working.
+
 # Waitlist: where the emails go and how to get the list
 
 Every signup from the home page form (`POST /api/waitlist`) is validated, rate limited and then handed to a store chosen by `WAITLIST_STORE`. If the store fails, the visitor sees an error. A signup is never reported as saved when it was not.

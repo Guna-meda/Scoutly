@@ -139,8 +139,8 @@ export const faq = {
   heading: 'Questions',
   items: [
     {
-      q: 'Is Scoutly live yet?',
-      a: 'Not yet. We are launching soon. Join the waitlist and we will email you the day we launch. Waitlist members also get free trials and early-member benefits.',
+      q: 'How do I start?',
+      a: 'Tap Chat on WhatsApp and say hi. Scoutly asks for your resume and takes it from there. Nothing is sent until you reply SEND.',
     },
     {
       q: 'How does Scoutly find startups?',
@@ -167,25 +167,11 @@ export const faq = {
 } as const;
 
 export const join = {
-  heading: 'Scoutly is launching soon. Join the waitlist.',
-  lead: 'We are releasing Scoutly soon. Leave your email and we will write to you the day we launch. Everyone on the waitlist also gets free trials and early-member benefits.',
-  perksLabel: 'What you get for joining',
-  perks: [
-    'An email from us the moment Scoutly launches.',
-    'Free trials, before anyone else.',
-    'Early-member benefits.',
-  ],
-  emailLabel: 'Email',
-  consentLabel:
-    'I agree that Scoutly may email me about launch, early access, free trials and benefits. See the privacy page.',
-  consentLinkText: 'privacy page',
-  submit: 'Join the waitlist',
-  sending: 'Sending',
-  success: "You're on the list. We'll email you when Scoutly launches.",
-  error: "That didn't work. Please try again in a moment.",
-  rateLimited: 'Too many tries. Please wait a little and try again.',
-  invalidEmail: 'Enter a valid email address.',
-  consentRequired: 'Please tick the box to continue.',
+  heading: 'Start on WhatsApp.',
+  lead: 'Say hi to Scoutly on WhatsApp and send your resume. It finds startups that fit you and drafts each email. Nothing goes out until you reply SEND.',
+  button: 'Chat on WhatsApp',
+  /** Shown instead of the button when NEXT_PUBLIC_WHATSAPP_NUMBER is not set. */
+  notSet: 'The WhatsApp link is not set up yet.',
 } as const;
 
 export const deletion = {

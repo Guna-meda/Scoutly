@@ -19,7 +19,7 @@ import { Icon, type IconName } from '../ui/Icon';
 import { Mark } from '../ui/Mark';
 import { Pill } from '../ui/Pill';
 import { Body, BodyL, Display, H2, H3, Label, UI } from '../ui/Text';
-import { SubmitForm } from '../forms/SubmitForm';
+import { WHATSAPP_HREF } from '@content/en/whatsapp';
 import { FaqList } from './Faq';
 import { FindSteps } from './FindSteps';
 import { HeroDevice } from './HeroDevice';
@@ -202,23 +202,19 @@ export function FaqSection() {
   );
 }
 
-export function JoinSection({ waitlist }: { waitlist: boolean }) {
+/** The closing call: open the WhatsApp chat with Scoutly. Keeps id="join" so the floating pill steps aside here. */
+export function JoinSection() {
   return (
     <Section id="join" labelledBy="join-h" className="join">
       <H2 id="join-h">{join.heading}</H2>
       <BodyL as="p">{join.lead}</BodyL>
-      {waitlist ? (
-        <div className="join-wait">
-          <ul className="legal-list" aria-label={join.perksLabel}>
-            {join.perks.map((perk) => (
-              <li key={perk} className="t-body">
-                {perk}
-              </li>
-            ))}
-          </ul>
-          <SubmitForm endpoint="/api/waitlist" text={join} />
-        </div>
-      ) : null}
+      {WHATSAPP_HREF ? (
+        <Button href={WHATSAPP_HREF} size="lg" icon={<Mark size={28} />}>
+          {join.button}
+        </Button>
+      ) : (
+        <Body>{join.notSet}</Body>
+      )}
     </Section>
   );
 }

@@ -1,6 +1,6 @@
 # Scoutly site: pages, routes and wiring
 
-Next.js App Router, TypeScript strict, static prerender for every page by default. Only the waitlist API route needs a server runtime. Workspace: `apps/site` in the pnpm monorepo. It imports nothing from `packages/core` or `packages/ai`.
+Next.js App Router, TypeScript strict, static prerender for every page by default. Only the data deletion API route needs a server runtime. Workspace: `apps/site` in the pnpm monorepo. It imports nothing from `packages/core` or `packages/ai`.
 
 ## 1. Routes
 
@@ -10,9 +10,8 @@ Next.js App Router, TypeScript strict, static prerender for every page by defaul
 | `/privacy` | Privacy policy | DPDP-aware, with a "Google user data" section (`#google-user-data`). Draft, pending lawyer review |
 | `/terms` | Terms | Draft, pending lawyer review |
 | `/cookies` | Cookie preferences | Shows the consent state and lets users change it |
-| `/data-deletion` | Data deletion request | Form (email, what to delete). Same API protections as the waitlist |
+| `/data-deletion` | Data deletion request | Form (email, what to delete). Same-origin, JSON only, honeypot, rate limits |
 | `/security` | Security and responsible disclosure | Contact `«PH:security_contact»` |
-| `/api/waitlist` | POST only | See section 4 |
 | `/not-found` | 404 | Friendly, with a link home and the WhatsApp button |
 | `/sitemap.xml`, `/robots.txt` | Generated | Production indexable; staging `noindex` |
 
@@ -20,7 +19,7 @@ Legal pages carry a visible banner: "Draft, pending lawyer review." Do not prese
 
 ## 2. Home page sections (order)
 
-1. **Top bar**: mark, How it works, FAQ, Contact (mailto), Join the waitlist (every call-to-action points to `/#join`). Privacy and Terms are in the footer. Sticky, never overlaps the stage. Hides on scroll down, returns on scroll up.
+1. **Top bar**: mark, How it works, FAQ, Contact (mailto), Chat on WhatsApp (every call-to-action opens the wa.me link from `NEXT_PUBLIC_WHATSAPP_NUMBER`, or `/#join` when it is not set). Privacy and Terms are in the footer. Sticky, never overlaps the stage. Hides on scroll down, returns on scroll up.
 2. **Hero**: H1, lead, primary button, "No emails sent without your SEND", looping sample device.
 3. **Feature row**: Simple, Specific, Yours. Each card is a link that jumps to its beat.
 4. **Pinned stage**: see MOTION.md and DESIGN_SYSTEM.md section 7.
@@ -31,23 +30,23 @@ Legal pages carry a visible banner: "Draft, pending lawyer review." Do not prese
 8. **You stay in control**: six items, link to Privacy.
 9. **Pricing**: behind flag `pricing`, default off.
 10. **FAQ**: 12 questions, `FAQPage` structured data.
-11. **Closing call and waitlist**, then **How Scoutly uses your Gmail** (`#gmail`, with a body link to `/privacy#google-user-data`), then the footer.
+11. **Closing call (Chat on WhatsApp)**, then **How Scoutly uses your Gmail** (`#gmail`, with a body link to `/privacy#google-user-data`), then the footer.
 
 Anchors: `#how-it-works` (stage), `#find`, `#email`, `#control`, `#faq`, `#join`.
 
 ## 3. Content, flags and config
 
 - Content: `apps/site/content/en/*.ts`, typed with a schema (zod). One file per section plus `global.ts`, `faq.ts`, `legal/*.ts`, `placeholders.ts`. Locale folders later (`content/hi/`). Components never contain user-facing strings.
-- Feature flags in `content/flags.ts` or env: `pricing` (false), `repliesBeat` (true), `waitlist` (true).
+- Feature flags in `content/flags.ts` or env: `pricing` (false), `repliesBeat` (true). `NEXT_PUBLIC_WHATSAPP_NUMBER`: the bot's number, digits with country code.
 - Env vars (`.env.example` documented, never commit real values):
   - `NEXT_PUBLIC_SITE_URL`
   - `WAITLIST_STORE`, `WAITLIST_WEBHOOK_URL`, `WAITLIST_WEBHOOK_SECRET` (see WAITLIST_SETUP.md)
   - `RATE_LIMIT_SALT`
   - `ANALYTICS_*` (provider key, only loaded after consent)
 
-## 4. Waitlist and deletion-request API
+## 4. Deletion-request API (the waitlist API was removed on 2026-12-20)
 
-- `POST /api/waitlist` with `{ email, consent: true, company: "" }` (`company` is the honeypot, must be empty).
+- `POST /api/data-deletion` with `{ email, consent: true, company: "", details }` (`company` is the honeypot, must be empty).
 - Validate with zod. Reject unless `consent === true`. Store the email, consent text version and timestamp. No tracking before consent.
 - Rate limit per IP hash (salted, not stored raw) and per email: a small sliding window, return 429 with a plain message.
 - Return generic success even for duplicates. Never reveal whether an email exists.

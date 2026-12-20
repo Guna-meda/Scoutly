@@ -28,12 +28,12 @@ describe('content', () => {
     for (const k of placeholderKeys) expect(placeholders[k]).toBe(`«PH:${k}»`);
   });
   it('flags default as specified', () => {
-    expect(flags).toEqual({ pricing: false, repliesBeat: true, waitlist: true });
+    expect(flags).toEqual({ pricing: false, repliesBeat: true });
   });
   it('global and hero match CONTENT.md', () => {
     expect(global.siteName).toBe('Scoutly');
-    expect(global.primaryButton).toBe('Join the waitlist');
-    expect(global.ctaHref).toBe('/#join');
+    expect(global.primaryButton).toBe('Chat on WhatsApp');
+    expect(global.ctaHref).toBe('/#join'); // no NEXT_PUBLIC_WHATSAPP_NUMBER in tests: the closing section, which says so
     expect(hero.h1).toBe('We find startups that fit you. We write the email. You click SEND.');
   });
   it('nav lists the three items in order, Contact is a mailto link', () => {
@@ -82,6 +82,11 @@ describe('content', () => {
     );
     expect(gmail.permissions).toHaveLength(1);
     expect(JSON.stringify(gmail)).toContain('asks you on WhatsApp whether anyone replied');
+  });
+  it('no page mentions a waitlist any more', () => {
+    expect(JSON.stringify([faq, privacy, global, hero, nav, dataDeletionPage])).not.toMatch(
+      /waitlist/i,
+    );
   });
   it('privacy lists link sharing under What we collect', () => {
     const collect = privacy.sections.find((s) => s.heading === 'What we collect');

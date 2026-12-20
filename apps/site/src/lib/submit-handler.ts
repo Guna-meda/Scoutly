@@ -10,7 +10,6 @@ const base = {
   /** Honeypot: must stay empty. */
   company: z.string().max(200).optional().default(''),
 };
-export const waitlistSchema = z.object(base);
 export const deletionSchema = z.object({
   ...base,
   details: z.string().trim().max(1000).optional().default(''),
@@ -18,11 +17,9 @@ export const deletionSchema = z.object({
 
 type Kind = SignupRecord['kind'];
 const ipWindows: Record<Kind, SlidingWindow> = {
-  waitlist: new SlidingWindow(8, 10 * 60_000),
   deletion: new SlidingWindow(8, 10 * 60_000),
 };
 const emailWindows: Record<Kind, SlidingWindow> = {
-  waitlist: new SlidingWindow(3, 60 * 60_000),
   deletion: new SlidingWindow(3, 60 * 60_000),
 };
 
@@ -41,7 +38,7 @@ export function sameOrigin(req: Request): boolean {
   }
 }
 
-/** Shared handler for the waitlist and the deletion request. Logs no personal data. */
+/** Handler for the data deletion request (the waitlist was removed on 2026-12-20). Logs no personal data. */
 export async function handleSubmit(req: Request, kind: Kind): Promise<Response> {
   if (!sameOrigin(req)) return json({ ok: false, error: 'forbidden' }, 403);
   if (!(req.headers.get('content-type') ?? '').toLowerCase().startsWith('application/json'))
@@ -56,7 +53,7 @@ export async function handleSubmit(req: Request, kind: Kind): Promise<Response> 
   } catch {
     return json({ ok: false, error: 'invalid' }, 400);
   }
-  const parsed = (kind === 'deletion' ? deletionSchema : waitlistSchema).safeParse(raw);
+  const parsed = deletionSchema.safeParse(raw);
   if (!parsed.success) return json({ ok: false, error: 'invalid' }, 400);
   const data = parsed.data as { email: string; company: string; details?: string };
 
@@ -76,7 +73,7 @@ export async function handleSubmit(req: Request, kind: Kind): Promise<Response> 
     });
   } catch (err) {
     // The reason goes to the server log (Vercel > Logs). Never the email or any personal data.
-    console.error('[waitlist] store failed:', err instanceof Error ? err.message : 'unknown');
+    console.error('[submit] store failed:', err instanceof Error ? err.message : 'unknown');
     return json({ ok: false, error: 'server' }, 500);
   }
   // Generic success, also for duplicates: never reveal whether an email exists.
