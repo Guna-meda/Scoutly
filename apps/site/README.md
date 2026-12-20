@@ -40,7 +40,7 @@ Requires Node 22 and pnpm 9.15. The build downloads the Bricolage Grotesque font
 - Primitives: `src/components/ui` (Text presets, Button, Pill, Icon, Mark), `layout` (Container, Section), `shell` (Header, Footer, SkipLink, FloatingCta). Everything is a server component except three small client islands: `HeaderBehavior` (hide on scroll down), `MobileMenu` (enhances the native details/summary phone menu) and `FloatingCta` (pill and help bubble).
 - Breakpoints (Tailwind theme in `globals.css`): xs 375, md 768, lg 1024, xl 1280, 2xl 1920. Phone-first: unprefixed styles are phone styles.
 - `--header-h` (64px) is set in `tokens.css`; anchors and the future stage use it.
-- WhatsApp link: `src/lib/whatsapp.ts` builds `https://wa.me/<digits>?text=Hi` from `NEXT_PUBLIC_WHATSAPP_NUMBER`; unset or invalid falls back to `#join` with `data-placeholder="true"`, and `check:launch` fails.
+- WhatsApp link: `content/en/whatsapp.ts` builds `https://wa.me/<digits>?text=Hi%20Scoutly` from `NEXT_PUBLIC_WHATSAPP_NUMBER`, or from the bot's default number (918904569559) when that is unset or invalid.
 - `/styleguide` shows every primitive. It is `noindex` everywhere, 404 in a production build (`NEXT_PUBLIC_ENV=production`) and never in the sitemap.
 - `scripts/links-pending.json` lists routes and anchors that do not exist yet. `check:links` warns for them; `check:launch` fails while the list is non-empty. Empty it in W06.
 - There are no screenshot baselines and no visual-regression job by decision (W01).

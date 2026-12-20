@@ -19,7 +19,7 @@ Legal pages carry a visible banner: "Draft, pending lawyer review." Do not prese
 
 ## 2. Home page sections (order)
 
-1. **Top bar**: mark, How it works, FAQ, Contact (mailto), Chat on WhatsApp (every call-to-action opens the wa.me link from `NEXT_PUBLIC_WHATSAPP_NUMBER`, or `/#join` when it is not set). Privacy and Terms are in the footer. Sticky, never overlaps the stage. Hides on scroll down, returns on scroll up.
+1. **Top bar**: mark, How it works, FAQ, Contact (mailto), Chat on WhatsApp (every call-to-action opens the wa.me link from `NEXT_PUBLIC_WHATSAPP_NUMBER`, or the default bot number 918904569559 when it is not set). Privacy and Terms are in the footer. Sticky, never overlaps the stage. Hides on scroll down, returns on scroll up.
 2. **Hero**: H1, lead, primary button, "No emails sent without your SEND", looping sample device.
 3. **Feature row**: Simple, Specific, Yours. Each card is a link that jumps to its beat.
 4. **Pinned stage**: see MOTION.md and DESIGN_SYSTEM.md section 7.

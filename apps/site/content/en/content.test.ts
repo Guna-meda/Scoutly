@@ -35,7 +35,7 @@ describe('content', () => {
   it('global and hero match CONTENT.md', () => {
     expect(global.siteName).toBe('Scoutly');
     expect(global.primaryButton).toBe('Chat on WhatsApp');
-    expect(global.ctaHref).toBe('/#join'); // no NEXT_PUBLIC_WHATSAPP_NUMBER in tests: the closing section, which says so
+    expect(global.ctaHref).toBe('https://wa.me/918904569559?text=Hi%20Scoutly'); // default bot number
     expect(hero.h1).toBe('We find startups that fit you. We write the email. You click SEND.');
   });
   it('nav lists the three items in order, Contact is a mailto link', () => {

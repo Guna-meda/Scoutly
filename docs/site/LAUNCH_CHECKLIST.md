@@ -27,7 +27,7 @@ Run `pnpm check:launch` in `apps/site`. It fails while any `«PH:key»` remains 
 
 - Google OAuth verification: follow `GOOGLE_VERIFICATION.md`.
 - Hosting and domain; set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_ENV=production` (until then every page is noindex and robots disallows all).
-- Set `NEXT_PUBLIC_WHATSAPP_NUMBER` (the bot's number) so every button opens the chat.
+- The buttons open the bot's number 918904569559 by default. Set `NEXT_PUBLIC_WHATSAPP_NUMBER` only if the bot moves to another number.
 - Deletion request storage: set `WAITLIST_STORE=webhook` and the Google Sheet receiver in `WAITLIST_SETUP.md`. Without it the form errors in production. The rate limiter is in memory and per instance; use a shared store when running more than one instance. Set `RATE_LIMIT_SALT`.
 - Someone must read the deletion requests and act on them within the promised time.
 - Lawyer review of privacy, terms, cookies, consent text and the draft banner (then remove "Draft, pending lawyer review.").

@@ -16,7 +16,7 @@ Status: **draft copy for owner review.** Every line follows the voice rules belo
 ## Global
 
 - Site name: Scoutly
-- Primary button: **Chat on WhatsApp** (opens `https://wa.me/<NEXT_PUBLIC_WHATSAPP_NUMBER>?text=Hi%20Scoutly`; falls back to `/#join` when the number is not set). Every try-the-product button goes there. The waitlist was removed on 2026-12-20.
+- Primary button: **Chat on WhatsApp** (opens `https://wa.me/<NEXT_PUBLIC_WHATSAPP_NUMBER>?text=Hi%20Scoutly`; defaults to the bot number 918904569559 when the variable is not set). Every try-the-product button goes there. The waitlist was removed on 2026-12-20.
 - Secondary: **Chat on WhatsApp**
 - Nav (header and phone menu): How it works · FAQ · Contact (mailto the contact email). Privacy and Terms are in the footer.
 - Footer disclaimer: **Scoutly is not affiliated with WhatsApp or Meta.**
@@ -137,7 +137,7 @@ Reworked on 2026-12-03 at the owner's request: at most six questions, no placeho
 ## 10. Closing call
 
 - H2: **Start on WhatsApp.** Lead: say hi to Scoutly on WhatsApp and send your resume; it finds startups and drafts each email; nothing goes out until you reply SEND.
-- One button: **Chat on WhatsApp**. Without `NEXT_PUBLIC_WHATSAPP_NUMBER` the section says the WhatsApp link is not set up yet.
+- One button: **Chat on WhatsApp**. Without `NEXT_PUBLIC_WHATSAPP_NUMBER` it uses the bot number 918904569559.
 - Section id stays `join` (the floating pill steps aside while it is on screen).
 
 ## 11. Footer
