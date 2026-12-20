@@ -19,7 +19,6 @@ export const placeholders = placeholdersSchema.parse({
   retention_period: ph('retention_period'),
   data_processors: ph('data_processors'),
   governing_law: ph('governing_law'),
-  refund_processing_time: ph('refund_processing_time'),
   effective_date: ph('effective_date'),
   gmail_storage_details: ph('gmail_storage_details'),
   reply_text_to_llm_provider: ph('reply_text_to_llm_provider'),

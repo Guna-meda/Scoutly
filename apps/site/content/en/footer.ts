@@ -15,7 +15,6 @@ export const footer = footerSchema.parse({
   legalLinks: [
     { label: 'Privacy', href: '/privacy' },
     { label: 'Terms', href: '/terms' },
-    { label: 'Refunds and cancellation', href: '/refunds' },
     { label: 'Contact', href: '/contact' },
     { label: 'Cookie preferences', href: '/cookies' },
     { label: 'Data deletion request', href: '/data-deletion' },

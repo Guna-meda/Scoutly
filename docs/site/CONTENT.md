@@ -142,7 +142,7 @@ Reworked on 2026-12-03 at the owner's request: at most six questions, no placeho
 
 ## 11. Footer
 
-Legal links (Privacy, Terms, Refunds and cancellation, Contact, Cookie preferences, Data deletion request, Security) · Contact `privacy@scoutlynow.in` · Language note: "English for now. More languages later." · Not affiliated with WhatsApp or Meta.
+Legal links (Privacy, Terms, Contact, Cookie preferences, Data deletion request, Security) · Contact `privacy@scoutlynow.in` · Language note: "English for now. More languages later." · Not affiliated with WhatsApp or Meta.
 
 ## Placeholder list
 
@@ -163,7 +163,6 @@ Every placeholder is rendered visibly in preview builds (as `«PH:key»`) and **
 | `retention_period` | How long data is kept (privacy page) |
 | `data_processors` | Names of the services that process data for Scoutly (privacy page) |
 | `governing_law` | Governing law and courts (terms page) |
-| `refund_processing_time` | How long an approved refund takes to reach the original payment method (refunds page) |
 | `effective_date` | Effective date shown on legal pages |
 | `gmail_storage_details` | Storage and protection details for Google user data beyond "the token is stored encrypted" (privacy page) |
 | `reply_text_to_llm_provider` | Yes or no: does reply text go to the language model provider (privacy page) |

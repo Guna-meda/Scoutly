@@ -12,7 +12,6 @@ export * from './home';
 export {
   privacy,
   terms,
-  refunds,
   contactPage,
   security,
   cookies,

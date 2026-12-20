@@ -222,51 +222,13 @@ export const terms: LegalDoc = {
   ],
 };
 
-export const refunds: LegalDoc = {
-  title: 'Refunds and cancellation',
-  description: 'How paid passes, cancellation and refunds work at Scoutly.',
-  intro:
-    'Scoutly is free to use right now, and nothing is charged. This page explains how paid passes will work when they start.',
-  sections: [
-    {
-      heading: 'How paying works',
-      bullets: [
-        'Paid passes are one-time payments. There is no subscription and nothing renews on its own.',
-        'You see the price and what the pass includes before you pay.',
-        'When a pass ends, nothing more is charged unless you choose to buy another.',
-      ],
-    },
-    {
-      heading: 'Cancelling',
-      bullets: [
-        'You can stop using Scoutly at any time. Since nothing renews, there is nothing to cancel to avoid a future charge.',
-        'Emails you have not approved are never sent, so stopping leaves nothing waiting to go out.',
-        'You can also ask us to delete your data using the data deletion request page.',
-      ],
-    },
-    {
-      heading: 'Refunds',
-      bullets: [
-        'If you were charged twice, or charged for a pass you could not use because of a fault on our side, we refund it.',
-        `To ask for a refund, write to ${SUPPORT_EMAIL} from the phone number or email you used, with the payment date and amount.`,
-        `Approved refunds go back to the original payment method within ${ph('refund_processing_time')}.`,
-        'We cannot refund a pass because a startup did not reply. Replies are up to them.',
-      ],
-    },
-    {
-      heading: 'The legal details',
-      paragraphs: [`Operator: ${ph('legal_entity')}.`],
-    },
-  ],
-};
-
 export const contactPage: LegalDoc = {
   title: 'Contact',
   description: 'How to reach the people behind Scoutly.',
   intro: 'Write to the address that fits, and we will reply by email.',
   sections: [
     {
-      heading: 'Help, payments and refunds',
+      heading: 'Help with Scoutly',
       paragraphs: [`Write to ${SUPPORT_EMAIL}.`],
       links: [{ label: SUPPORT_EMAIL, href: `mailto:${SUPPORT_EMAIL}` }],
     },
