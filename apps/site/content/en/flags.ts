@@ -1,6 +1,6 @@
 import { flagsSchema } from './schema';
 
 export const flags = flagsSchema.parse({
-  pricing: false,
+  pricing: true,
   repliesBeat: true,
 });

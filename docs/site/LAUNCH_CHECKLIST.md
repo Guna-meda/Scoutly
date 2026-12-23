@@ -2,7 +2,7 @@
 
 Run `pnpm check:launch` in `apps/site`. It fails while any `«PH:key»` remains or while `scripts/links-pending.json` is non-empty (it is empty now).
 
-## Placeholders (19) and what the owner must supply
+## Placeholders (15) and what the owner must supply
 
 | Key                                                                      | Where it appears                                                                                  | Needed from the owner                                                      |
 | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
@@ -11,7 +11,6 @@ Run `pnpm check:launch` in `apps/site`. It fails while any `«PH:key»` remains 
 | `deletion_sla`                                                           | home (control, FAQ 10), privacy, data-deletion                                                    | How fast deletion requests are handled                                     |
 | `security_contact`                                                       | security                                                                                          | Responsible-disclosure address                                             |
 | `launch_date`                                                            | not rendered yet                                                                                  | Date, only if it should be shown                                           |
-| `pricing_headline`, `pricing_plans`, `pricing_price_inr`, `pricing_note` | pricing section (flag `pricing`, off)                                                             | All pricing copy and INR amounts; then turn the flag on                    |
 | `analytics_provider`                                                     | cookies page                                                                                      | Cookieless provider and key (then add the loader in `ConsentAnalytics`)    |
 | `social_links`                                                           | not rendered yet                                                                                  | Profiles to link, if any                                                   |
 | `og_image_copy`                                                          | not used yet (share image uses the H1)                                                            | Final share-image line, if different                                       |

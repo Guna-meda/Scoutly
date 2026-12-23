@@ -118,9 +118,11 @@ Plain words, for users and for Google OAuth verification. Send-only since 2026-1
   6. **Nothing invented.** Every claim comes from facts you confirmed.
 - Link: Read the privacy page
 
-## 8. Pricing (flag `pricing`, hidden until decided)
+## 8. Pricing (flag `pricing`, on)
 
-- All copy `«PH:pricing_*»`. Prices in INR when known. Do not render while the flag is off.
+- Owner's prices (2026-12-23): ₹29 for 1 day, ₹129 for 7 days, ₹299 for 30 days, one-time, up to 3 emails a day. Free until sending. They must match `PASS_*_INR` in the backend.
+- Payments are not live. Until they are, the section, `/refunds`, `/terms` and `/privacy` say paid plans are not open yet. Change those lines on the day payments open.
+- Refund rule (owner, 2026-12-23): full refund if no email was sent on the plan, or if the person paid but the plan did not start. Otherwise none.
 
 ## 9. FAQ
 
@@ -141,7 +143,7 @@ Reworked on 2026-12-03 at the owner's request: at most six questions, no placeho
 
 ## 11. Footer
 
-Legal links (Privacy, Terms, Contact, Data deletion request) · Contact `privacy@scoutlynow.in` · Language note: "English for now. More languages later." · Not affiliated with WhatsApp or Meta.
+Legal links (Privacy, Terms, Refunds and cancellation, Contact, Data deletion request) · Contact `privacy@scoutlynow.in` · Language note: "English for now. More languages later." · Not affiliated with WhatsApp or Meta.
 
 ## Placeholder list
 
@@ -154,7 +156,6 @@ Every placeholder is rendered visibly in preview builds (as `«PH:key»`) and **
 | `deletion_sla` | How fast deletion requests are handled |
 | `security_contact` | Responsible-disclosure address |
 | `launch_date` | Launch date, if it should be shown (otherwise omit the line) |
-| `pricing_*` | All pricing copy and INR amounts (flag stays off until decided) |
 | `analytics_provider` | Which cookieless analytics tool, and its key |
 | `social_links` | Any social profiles to link in the footer |
 | `og_image_copy` | Final line for share images |
@@ -166,4 +167,4 @@ Every placeholder is rendered visibly in preview builds (as `«PH:key»`) and **
 | `gmail_storage_details` | Storage and protection details for Google user data beyond "the token is stored encrypted" (privacy page) |
 | `reply_text_to_llm_provider` | Yes or no: does reply text go to the language model provider (privacy page) |
 
-Not decided and **must not be invented anywhere**: pricing, launch date, number of users, success rates, testimonials, partner companies, funding.
+Not decided and **must not be invented anywhere**: launch date, number of users, success rates, testimonials, partner companies, funding.

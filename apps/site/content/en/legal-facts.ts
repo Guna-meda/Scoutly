@@ -5,7 +5,7 @@ import { CONTACT_EMAIL } from './contact';
  * Retention, deletion and processors match the backend's docs/PRIVACY_NOTICE.md and docs/DEPLOYMENT.md.
  */
 export const LEGAL_FACTS = {
-  effectiveDate: '20 December 2026',
+  effectiveDate: '23 December 2026',
   operator: 'Guna, an individual in India, who runs Scoutly',
   grievanceOfficer: `Guna, ${CONTACT_EMAIL}`,
   deletionTime:
@@ -13,7 +13,7 @@ export const LEGAL_FACTS = {
   retention:
     'we keep your data while you use Scoutly, until you ask us to delete it. Message text and uploaded files are cleared after 90 days. Encrypted backups are kept for at most 30 days',
   processors:
-    'OpenAI (reads the text of your messages and resume to understand them and write drafts), Microsoft Azure in Central India (our server, where the data is stored), Meta (WhatsApp, which carries the chat), Google (Gmail, which sends the emails you approve), Bright Data (reads a public LinkedIn profile you share) and Vercel (hosts this website)',
+    'OpenAI (reads the text of your messages and resume to understand them and write drafts), Microsoft Azure in Central India (our server, where the data is stored), Meta (WhatsApp, which carries the chat), Google (Gmail, which sends the emails you approve), Bright Data (reads a public LinkedIn profile you share), Vercel (hosts this website) and, once paid plans open, Cashfree (takes payments)',
   gmailStorage:
     'The token is encrypted with AES-256-GCM before it is stored on our own server at Microsoft Azure in Central India, whose disks are also encrypted. Only the part of Scoutly that sends your approved emails can decrypt it',
   gmailRecipients:

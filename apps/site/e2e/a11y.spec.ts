@@ -6,6 +6,7 @@ const routes = [
   { name: 'styleguide', path: '/styleguide' },
   { name: 'privacy', path: '/privacy' },
   { name: 'terms', path: '/terms' },
+  { name: 'refunds', path: '/refunds' },
   { name: 'contact', path: '/contact' },
   { name: 'data-deletion', path: '/data-deletion' },
   { name: '404', path: '/this-page-does-not-exist', status: 404 },

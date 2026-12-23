@@ -4,4 +4,11 @@ export function isStyleguideEnabled(env: string | undefined): boolean {
 }
 
 /** Public pages for sitemap.xml. /styleguide is never listed. */
-export const sitemapPaths = ['/', '/privacy', '/terms', '/contact', '/data-deletion'] as const;
+export const sitemapPaths = [
+  '/',
+  '/privacy',
+  '/terms',
+  '/refunds',
+  '/contact',
+  '/data-deletion',
+] as const;
