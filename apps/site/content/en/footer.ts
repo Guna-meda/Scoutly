@@ -21,5 +21,7 @@ export const footer = footerSchema.parse({
   contactLabel: 'Contact',
   contactValue: CONTACT_EMAIL,
   languageNote: 'English for now. More languages later.',
+  /** The owner's legal name exactly as registered with Cashfree, which checks that the site shows it. */
+  operatorLine: 'Scoutly is operated by M I Gunavathi.',
   disclaimer: global.footerDisclaimer,
 });

@@ -105,6 +105,9 @@ describe('content', () => {
     expect(hrefs).toContain(`mailto:${SUPPORT_EMAIL}`);
     expect(hrefs).toContain(`mailto:${CONTACT_EMAIL}`);
   });
+  it('footer names the legal operator exactly as registered with the payment provider', () => {
+    expect(footer.operatorLine).toContain('M I Gunavathi');
+  });
   it('footer links the contact page', () => {
     const hrefs = footer.legalLinks.map((l) => l.href);
     expect(hrefs).toContain('/contact');

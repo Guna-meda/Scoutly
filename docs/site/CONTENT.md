@@ -141,7 +141,7 @@ Reworked on 2026-12-03 at the owner's request: at most six questions, no placeho
 
 ## 11. Footer
 
-Legal links (Privacy, Terms, Contact, Data deletion request) · Contact `privacy@scoutlynow.in` · Language note: "English for now. More languages later." · Not affiliated with WhatsApp or Meta.
+Legal links (Privacy, Terms, Contact, Data deletion request) · Contact `privacy@scoutlynow.in` · Language note: "English for now. More languages later." · "Scoutly is operated by M I Gunavathi." (the legal name Cashfree checks for; keep it exact) · Not affiliated with WhatsApp or Meta.
 
 ## Placeholder list
 
