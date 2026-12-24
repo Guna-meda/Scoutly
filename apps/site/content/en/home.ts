@@ -99,7 +99,7 @@ export const challenge = {
   clones: [
     { subject: 'My to-do app', preview: 'Buy milk: pending since the demo.' },
     { subject: 'Library management system', preview: 'Now managing zero books.' },
-    { subject: 'My tic-tac-toe game', preview: 'It was a draw. Again.' },
+    { subject: 'My Netflix clone', preview: 'Like Netflix, minus the shows.' },
     { subject: 'My chat app', preview: 'Two users. Both are me.' },
     { subject: 'Sales dashboard', preview: 'Sales are up. The shop is not real.' },
   ],
