@@ -84,6 +84,41 @@ export const emailCompare = {
   standard: 'About 60 to 90 words. One clear ask. Only facts you confirmed.',
 } as const;
 
+/**
+ * The inbox challenge. Describes the backend's resume check (ADR-0026): only well-known copies with nothing of
+ * the person's own hold the emails. Real work told vaguely does not, so do not say that it does.
+ * The jokes are on the overused projects, never on the person, their college, grades or English.
+ */
+export const challenge = {
+  label: 'The inbox challenge',
+  heading: 'Founders have met the to-do app.',
+  lead: 'And the chat app, and the Netflix clone. All great practice, so keep them. They just look the same from inside an inbox.',
+  inboxTitle: "A founder's inbox",
+  seen: 'Seen it',
+  passed: 'New!',
+  clones: [
+    { subject: 'My to-do app', preview: 'Buy milk: pending since the demo.' },
+    { subject: 'My Netflix clone', preview: 'Like Netflix, minus the shows.' },
+    { subject: 'My tic-tac-toe game', preview: 'It was a draw. Again.' },
+    { subject: 'My chat app', preview: 'Two users. Both are me.' },
+    { subject: 'Sales dashboard', preview: 'Sales are up. The shop is not real.' },
+  ],
+  winner: {
+    subject: 'I built this. It has real users.',
+    preview: "My uncle's shop runs on it. He reports every bug by phone.",
+  },
+  cardTitle: 'Your challenge: one real detail.',
+  cardLead: 'Just one. Any of these will do:',
+  ways: [
+    'Something you added or changed yourself',
+    'Someone who actually uses it',
+    'A problem you hit, and how you solved it',
+  ],
+  rule: 'If your resume has only projects like these, Scoutly holds the emails and asks you for that detail. Tell it in the chat, in your own words, and you are through.',
+  fair: 'Nothing to share yet? Scoutly suggests one small thing to try, and you can come back. Your college, grades and English are never part of this.',
+  why: 'Yes, we are strict about it. A cold email should still mean something when it lands.',
+} as const;
+
 export const control = {
   heading: 'You stay in control.',
   items: [

@@ -28,6 +28,13 @@ for (const route of routes) {
         // The size label on the home page fades in once at load; measured halfway, its contrast is not the real one.
         const frame = page.locator('.ts-frame');
         if (await frame.count()) await expect(frame).toHaveCSS('opacity', '1');
+        // The stage's sample chat fades its messages in one by one; the last one marks the end.
+        if (route.path === '/' && reducedMotion === 'no-preference') {
+          const lastMessage = page
+            .locator('.stage-pin .screen[data-state="active"] > :last-child')
+            .filter({ visible: true });
+          await expect(lastMessage).toHaveCSS('opacity', '1', { timeout: 10_000 });
+        }
 
         const results = await new AxeBuilder({ page })
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

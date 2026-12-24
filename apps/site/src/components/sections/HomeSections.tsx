@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import {
   about,
+  challenge,
   control,
   emailCompare,
   faq,
@@ -121,6 +122,67 @@ export function EmailSection() {
       </div>
       <BodyL as="p" className="email-standard">
         {emailCompare.standard}
+      </BodyL>
+    </Section>
+  );
+}
+
+export function ChallengeSection() {
+  return (
+    <Section id="challenge" labelledBy="challenge-h">
+      <Label as="p" className="challenge-label">
+        {challenge.label}
+      </Label>
+      <H2 id="challenge-h">{challenge.heading}</H2>
+      <BodyL as="p" className="challenge-lead">
+        {challenge.lead}
+      </BodyL>
+      <div className="challenge-grid">
+        <div className="inbox">
+          <div className="inbox-head">
+            <H3 as="h3" id="inbox-h" className="control-title">
+              {challenge.inboxTitle}
+            </H3>
+            <Pill tone="white" kind="tag">
+              {global.sampleTag}
+            </Pill>
+          </div>
+          <ul className="inbox-list" aria-labelledby="inbox-h">
+            {challenge.clones.map((mail) => (
+              <li key={mail.subject} className="inbox-row">
+                <div>
+                  <p className="inbox-subject">{mail.subject}</p>
+                  <p className="inbox-preview">{mail.preview}</p>
+                </div>
+                <Pill tone="pink">{challenge.seen}</Pill>
+              </li>
+            ))}
+            <li className="inbox-row inbox-winner">
+              <div>
+                <p className="inbox-subject">{challenge.winner.subject}</p>
+                <p className="inbox-preview">{challenge.winner.preview}</p>
+              </div>
+              <Pill tone="white">{challenge.passed}</Pill>
+            </li>
+          </ul>
+        </div>
+        <div className="challenge-card">
+          <H3 as="h3">{challenge.cardTitle}</H3>
+          <Body as="p">{challenge.cardLead}</Body>
+          <ul className="challenge-ways">
+            {challenge.ways.map((way) => (
+              <li key={way}>
+                <Icon name="check-circle" size={24} />
+                <span>{way}</span>
+              </li>
+            ))}
+          </ul>
+          <Body as="p">{challenge.rule}</Body>
+          <Body as="p">{challenge.fair}</Body>
+        </div>
+      </div>
+      <BodyL as="p" className="email-standard">
+        {challenge.why}
       </BodyL>
     </Section>
   );
