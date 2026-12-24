@@ -27,7 +27,7 @@ Since 2026-12-20 the site keeps only the pages Gmail verification needs (home, p
 5. **Replies come to you** (optional, flag `repliesBeat`, default on).
 6. **How Scoutly finds the right person**: sticky heading plus five steps.
 7. **What an email looks like**: good against typical.
-8. **The clone challenge** (`#challenge`): a sample inbox of practice projects, and how one real detail passes.
+8. **The inbox challenge** (`#challenge`): a sample inbox of practice projects, and how one real detail passes.
 9. **You stay in control**: six items, link to Privacy.
 10. **Pricing** (`#pricing`): three one-time plans, behind flag `pricing`, on.
 11. **FAQ**: 12 questions, `FAQPage` structured data.

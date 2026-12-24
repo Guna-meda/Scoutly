@@ -140,9 +140,9 @@ describe('content', () => {
   it('contact page shows a phone number', () => {
     expect(JSON.stringify(contactPage)).toContain('+91 89045 69559');
   });
-  it('the clone challenge says how to pass, and never judges college, grades or English', () => {
+  it('the inbox challenge says how to pass, and never judges college, grades or English', () => {
     expect(challenge.ways).toHaveLength(3);
-    expect(challenge.rule).toContain('only clones');
+    expect(challenge.rule).toContain('only projects like these');
     expect(challenge.fair).toContain('college, grades and English are never part of this');
   });
   it('footer links the contact page', () => {
