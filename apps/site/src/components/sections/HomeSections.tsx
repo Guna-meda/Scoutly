@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import {
+  about,
   control,
   emailCompare,
   faq,
@@ -177,17 +178,44 @@ export function GmailSection() {
 export function PricingSection() {
   return (
     <Section id="pricing" labelledBy="pricing-h">
-      <H2 id="pricing-h">
-        <span data-placeholder="true">{pricing.heading}</span>
-      </H2>
-      <Body as="p">
-        <span data-placeholder="true">{pricing.plans}</span>
+      <H2 id="pricing-h">{pricing.heading}</H2>
+      <BodyL as="p">{pricing.intro}</BodyL>
+      <ul className="control-grid">
+        {pricing.plans.map((plan) => (
+          <li key={plan.name} className="control-card">
+            <H3 as="h3" className="control-title">
+              {plan.name}
+            </H3>
+            <p className="pricing-price">{plan.price}</p>
+            <Body as="p">{pricing.planNote}</Body>
+          </li>
+        ))}
+      </ul>
+      <Body as="p" className="control-link">
+        {pricing.note}
       </Body>
-      <Body as="p">
-        <span data-placeholder="true">{pricing.price}</span>
+      <Body as="p" className="control-link">
+        <Link href={pricing.linkHref} className="footer-link">
+          {pricing.linkText}
+        </Link>
       </Body>
-      <Body as="p">
-        <span data-placeholder="true">{pricing.note}</span>
+    </Section>
+  );
+}
+
+export function AboutSection() {
+  return (
+    <Section id="about" labelledBy="about-h">
+      <H2 id="about-h">{about.heading}</H2>
+      {about.body.map((p) => (
+        <BodyL as="p" key={p}>
+          {p}
+        </BodyL>
+      ))}
+      <Body as="p" className="control-link">
+        <Link href={about.linkHref} className="footer-link">
+          {about.linkText}
+        </Link>
       </Body>
     </Section>
   );

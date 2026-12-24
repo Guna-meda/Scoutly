@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CONTACT_EMAIL, SUPPORT_EMAIL } from './contact';
 import {
+  about,
   control,
   dataDeletionPage,
   faq,
@@ -10,6 +11,8 @@ import {
   global,
   replies,
   contactPage,
+  pricing,
+  refunds,
   deletion,
   footer,
   legalCommon,
@@ -31,7 +34,7 @@ describe('content', () => {
     for (const k of placeholderKeys) expect(placeholders[k]).toBe(`«PH:${k}»`);
   });
   it('flags default as specified', () => {
-    expect(flags).toEqual({ pricing: false, repliesBeat: true });
+    expect(flags).toEqual({ pricing: true, repliesBeat: true });
   });
   it('global and hero match CONTENT.md', () => {
     expect(global.siteName).toBe('Scoutly');
@@ -100,13 +103,41 @@ describe('content', () => {
     expect(JSON.stringify(faq)).not.toContain('«PH:');
     expect(faq.items.length).toBeLessThanOrEqual(6);
   });
+  it('pricing shows the agreed plans and says they cannot be bought yet', () => {
+    expect(pricing.plans.map((p) => `${p.name} ${p.price}`)).toEqual([
+      '1 day ₹29',
+      '7 days ₹129',
+      '30 days ₹299',
+    ]);
+    expect(pricing.planNote).toContain('Up to 3 emails a day');
+    for (const text of [pricing.note, refunds.intro]) {
+      expect(text).toContain('Paid plans are not open yet');
+    }
+  });
+  it('refunds page states the agreed rule and where to ask', () => {
+    const full = refunds.sections.find((s) => s.heading === 'When you get a full refund');
+    expect(full?.bullets).toEqual([
+      'No email was sent on the plan.',
+      'You paid, but the plan did not start.',
+    ]);
+    expect(JSON.stringify(refunds)).toContain(`mailto:${SUPPORT_EMAIL}`);
+  });
   it('contact page lists the support and privacy addresses as mailto links', () => {
     const hrefs = contactPage.sections.flatMap((s) => s.links ?? []).map((l) => l.href);
     expect(hrefs).toContain(`mailto:${SUPPORT_EMAIL}`);
     expect(hrefs).toContain(`mailto:${CONTACT_EMAIL}`);
   });
   it('footer names the legal operator exactly as registered with the payment provider', () => {
-    expect(footer.operatorLine).toContain('M I Gunavathi');
+    for (const text of [
+      footer.operatorLine,
+      about.body[0],
+      JSON.stringify(refunds),
+      JSON.stringify(terms),
+    ])
+      expect(text).toContain('M I Gunavathi');
+  });
+  it('contact page shows a phone number', () => {
+    expect(JSON.stringify(contactPage)).toContain('+91 89045 69559');
   });
   it('footer links the contact page', () => {
     const hrefs = footer.legalLinks.map((l) => l.href);
@@ -117,6 +148,8 @@ describe('content', () => {
       legalCommon,
       privacy,
       terms,
+      refunds,
+      pricing,
       contactPage,
       dataDeletionPage,
       deletion,
@@ -129,6 +162,7 @@ describe('content', () => {
     expect(footer.legalLinks.map((l) => l.href)).toEqual([
       '/privacy',
       '/terms',
+      '/refunds',
       '/contact',
       '/data-deletion',
     ]);

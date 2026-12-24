@@ -6,6 +6,7 @@ const routes = [
   { name: 'styleguide', path: '/styleguide' },
   { name: 'privacy', path: '/privacy' },
   { name: 'terms', path: '/terms' },
+  { name: 'refunds', path: '/refunds' },
   { name: 'contact', path: '/contact' },
   { name: 'data-deletion', path: '/data-deletion' },
   { name: '404', path: '/this-page-does-not-exist', status: 404 },
@@ -23,6 +24,10 @@ for (const route of routes) {
         await page.emulateMedia({ reducedMotion, colorScheme: 'light' });
         const response = await page.goto(route.path);
         expect(response?.status()).toBe(route.status ?? 200);
+
+        // The size label on the home page fades in once at load; measured halfway, its contrast is not the real one.
+        const frame = page.locator('.ts-frame');
+        if (await frame.count()) await expect(frame).toHaveCSS('opacity', '1');
 
         const results = await new AxeBuilder({ page })
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

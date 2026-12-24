@@ -9,12 +9,13 @@ Next.js App Router, TypeScript strict, static prerender for every page by defaul
 | `/` | Home | Sections 1 to 11 below |
 | `/privacy` | Privacy policy | DPDP-aware, with a "Google user data" section (`#google-user-data`) |
 | `/terms` | Terms | |
-| `/contact` | Contact | support@ and privacy@scoutlynow.in |
+| `/refunds` | Refunds and cancellation | One-time plans, the refund rule, how to ask |
+| `/contact` | Contact | WhatsApp number, support@ and privacy@scoutlynow.in |
 | `/data-deletion` | Data deletion request | Form (email, what to delete). Same-origin, JSON only, honeypot, rate limits |
 | `/not-found` | 404 | Friendly, with a link home and the WhatsApp button |
 | `/sitemap.xml`, `/robots.txt` | Generated | Production indexable; staging `noindex` |
 
-Since 2026-12-20 the site keeps only the pages Gmail verification needs (home, privacy, terms, contact, data deletion). The security and cookie pages and the draft banner were removed; the site loads no analytics and sets no tracking cookies. Legal facts (operator, dates, retention, processors) live in `apps/site/content/en/legal-facts.ts`.
+Since 2026-12-20 the site keeps only the pages Gmail verification needs (home, privacy, terms, contact, data deletion), plus `/refunds` since 2026-12-23. The security and cookie pages and the draft banner were removed; the site loads no analytics and sets no tracking cookies. Legal facts (operator, dates, retention, processors) live in `apps/site/content/en/legal-facts.ts`.
 
 ## 2. Home page sections (order)
 
@@ -27,16 +28,16 @@ Since 2026-12-20 the site keeps only the pages Gmail verification needs (home, p
 6. **How Scoutly finds the right person**: sticky heading plus five steps.
 7. **What an email looks like**: good against typical.
 8. **You stay in control**: six items, link to Privacy.
-9. **Pricing**: behind flag `pricing`, default off.
+9. **Pricing** (`#pricing`): three one-time plans, behind flag `pricing`, on.
 10. **FAQ**: 12 questions, `FAQPage` structured data.
-11. **Closing call (Chat on WhatsApp)**, then **How Scoutly uses your Gmail** (`#gmail`, with a body link to `/privacy#google-user-data`), then the footer.
+11. **Closing call (Chat on WhatsApp)**, then **How Scoutly uses your Gmail** (`#gmail`, with a body link to `/privacy#google-user-data`), then **About us** (`#about`), then the footer.
 
 Anchors: `#how-it-works` (stage), `#find`, `#email`, `#control`, `#faq`, `#join`.
 
 ## 3. Content, flags and config
 
 - Content: `apps/site/content/en/*.ts`, typed with a schema (zod). One file per section plus `global.ts`, `faq.ts`, `legal/*.ts`, `placeholders.ts`. Locale folders later (`content/hi/`). Components never contain user-facing strings.
-- Feature flags in `content/flags.ts` or env: `pricing` (false), `repliesBeat` (true). `NEXT_PUBLIC_WHATSAPP_NUMBER`: the bot's number, digits with country code.
+- Feature flags in `content/flags.ts` or env: `pricing` (true), `repliesBeat` (true). `NEXT_PUBLIC_WHATSAPP_NUMBER`: the bot's number, digits with country code.
 - Env vars (`.env.example` documented, never commit real values):
   - `NEXT_PUBLIC_SITE_URL`
   - `WAITLIST_STORE`, `WAITLIST_WEBHOOK_URL`, `WAITLIST_WEBHOOK_SECRET` (see WAITLIST_SETUP.md)

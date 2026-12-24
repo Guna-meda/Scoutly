@@ -1,5 +1,6 @@
 import { global } from './global';
 import { CONTACT_EMAIL } from './contact';
+import { LEGAL_NAME } from './legal-facts';
 import { footerSchema } from './schema';
 import { WHATSAPP_HREF } from './whatsapp';
 
@@ -8,6 +9,8 @@ export const footer = footerSchema.parse({
   exploreLabel: 'Explore',
   exploreLinks: [
     { label: 'How it works', href: '/#how-it-works' },
+    { label: 'About us', href: '/#about' },
+    { label: 'Pricing', href: '/#pricing' },
     { label: 'Frequently asked questions', href: '/#faq' },
     { label: 'Chat on WhatsApp', href: WHATSAPP_HREF ?? '/#join' },
   ],
@@ -15,13 +18,13 @@ export const footer = footerSchema.parse({
   legalLinks: [
     { label: 'Privacy', href: '/privacy' },
     { label: 'Terms', href: '/terms' },
+    { label: 'Refunds and cancellation', href: '/refunds' },
     { label: 'Contact', href: '/contact' },
     { label: 'Data deletion request', href: '/data-deletion' },
   ],
   contactLabel: 'Contact',
   contactValue: CONTACT_EMAIL,
   languageNote: 'English for now. More languages later.',
-  /** The owner's legal name exactly as registered with Cashfree, which checks that the site shows it. */
-  operatorLine: 'Scoutly is operated by M I Gunavathi.',
+  operatorLine: `Scoutly is operated by ${LEGAL_NAME}.`,
   disclaimer: global.footerDisclaimer,
 });

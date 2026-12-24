@@ -1,5 +1,6 @@
 import { CONTACT_EMAIL, SUPPORT_EMAIL } from './contact';
-import { LEGAL_FACTS as F } from './legal-facts';
+import { LEGAL_FACTS as F, LEGAL_NAME } from './legal-facts';
+import { WHATSAPP_DISPLAY } from './whatsapp';
 
 /**
  * Plain-language drafts that describe only what the product does (docs/site/CONTENT.md).
@@ -22,6 +23,8 @@ export type LegalDoc = {
   title: string;
   description: string;
   intro: string;
+  /** When it differs from the shared effective date. */
+  effective?: string;
   sections: LegalSection[];
 };
 
@@ -178,6 +181,7 @@ export const privacy: LegalDoc = {
 
 export const terms: LegalDoc = {
   title: 'Terms',
+  effective: '24 December 2026',
   description: 'The terms for using Scoutly.',
   intro: 'These terms describe how Scoutly works and what we expect from each other.',
   sections: [
@@ -189,6 +193,14 @@ export const terms: LegalDoc = {
         'Read each draft. You decide whether to SEND, EDIT or DISCARD it.',
         'Use Scoutly for your own job search, not for spam.',
       ],
+    },
+    {
+      heading: 'Paid plans',
+      paragraphs: [
+        'Paid plans are not open yet. Once they open, sending emails needs a plan. Everything before that, including drafts and connecting Gmail, stays free.',
+        'A plan is a one-time payment for 1, 7 or 30 days, with up to 3 emails a day. It does not renew on its own. You see the price before you pay.',
+      ],
+      links: [{ label: 'Refunds and cancellation', href: '/refunds' }],
     },
     {
       heading: 'No promises about outcomes',
@@ -210,18 +222,71 @@ export const terms: LegalDoc = {
     },
     {
       heading: 'The legal details',
-      paragraphs: [`Operator: ${F.operator}.`, `Governing law: ${F.governingLaw}.`],
+      paragraphs: [
+        `Operator: ${LEGAL_NAME}, an individual in India.`,
+        `Governing law: ${F.governingLaw}.`,
+      ],
+    },
+  ],
+};
+
+/** Refund rule agreed by the owner on 2026-12-23. Do not change it without asking. */
+export const refunds: LegalDoc = {
+  title: 'Refunds and cancellation',
+  effective: '24 December 2026',
+  description: 'How paid plans, cancellation and refunds work at Scoutly.',
+  intro:
+    'Paid plans are not open yet, and nothing is charged today. This page explains how they will work when they open.',
+  sections: [
+    {
+      heading: 'How paying works',
+      bullets: [
+        'A plan is a one-time payment for 1, 7 or 30 days of sending. There is no subscription and nothing renews on its own.',
+        'You see the price and what the plan includes before you pay.',
+        'Emails go out on weekdays between 9:00 and 18:00. A 1 day plan bought outside those hours starts at the next sending hour.',
+        'When a plan ends, nothing more is charged unless you choose to buy another.',
+      ],
+    },
+    {
+      heading: 'Cancelling',
+      bullets: [
+        'You can stop using Scoutly at any time. Since nothing renews, there is no future charge to cancel.',
+        'Emails you have not approved are never sent.',
+      ],
+    },
+    {
+      heading: 'When you get a full refund',
+      paragraphs: ['Either of these is enough:'],
+      bullets: ['No email was sent on the plan.', 'You paid, but the plan did not start.'],
+    },
+    {
+      heading: 'When there is no refund',
+      paragraphs: [
+        'Once an email has been sent on a plan, we do not refund it, in full or in part. That includes when a startup does not reply, because replies are up to them.',
+      ],
+    },
+    {
+      heading: 'How to ask',
+      paragraphs: [
+        `Write to ${SUPPORT_EMAIL} with the phone number you use for Scoutly, the payment date and the amount. Refunds go back to the payment method you used.`,
+      ],
+      links: [{ label: SUPPORT_EMAIL, href: `mailto:${SUPPORT_EMAIL}` }],
+    },
+    {
+      heading: 'Who runs Scoutly',
+      paragraphs: [`Operator: ${LEGAL_NAME}, an individual in India.`],
     },
   ],
 };
 
 export const contactPage: LegalDoc = {
   title: 'Contact',
+  effective: '24 December 2026',
   description: 'How to reach the people behind Scoutly.',
   intro: 'Write to the address that fits, and we will reply by email.',
   sections: [
     {
-      heading: 'Help with Scoutly',
+      heading: 'Help, payments and refunds',
       paragraphs: [`Write to ${SUPPORT_EMAIL}.`],
       links: [{ label: SUPPORT_EMAIL, href: `mailto:${SUPPORT_EMAIL}` }],
     },
@@ -236,12 +301,15 @@ export const contactPage: LegalDoc = {
       ],
     },
     {
-      heading: 'On WhatsApp',
-      paragraphs: ['For anything about a draft or an email, just message Scoutly in your chat.'],
+      heading: 'Phone and WhatsApp',
+      paragraphs: [
+        `Message us on WhatsApp at ${WHATSAPP_DISPLAY}.`,
+        'For anything about a draft or an email, just message Scoutly in your chat.',
+      ],
     },
     {
       heading: 'Who runs Scoutly',
-      paragraphs: [`Operator: ${F.operator}.`],
+      paragraphs: [`Operator: ${LEGAL_NAME}, an individual in India.`],
     },
   ],
 };
