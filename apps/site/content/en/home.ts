@@ -92,14 +92,14 @@ export const emailCompare = {
 export const challenge = {
   label: 'The inbox challenge',
   heading: 'Founders have met the to-do app.',
-  lead: 'And the chat app, and the library system. All great practice, so keep them. They just look the same from inside an inbox.',
+  lead: 'And the chat app, and the Netflix clone. All great practice, so keep them. They just look the same from inside an inbox.',
   inboxTitle: "A founder's inbox",
   seen: 'Seen it',
   passed: 'New!',
   clones: [
     { subject: 'My to-do app', preview: 'Buy milk: pending since the demo.' },
-    { subject: 'Library management system', preview: 'Now managing zero books.' },
     { subject: 'My Netflix clone', preview: 'Like Netflix, minus the shows.' },
+    { subject: 'My tic-tac-toe game', preview: 'It was a draw. Again.' },
     { subject: 'My chat app', preview: 'Two users. Both are me.' },
     { subject: 'Sales dashboard', preview: 'Sales are up. The shop is not real.' },
   ],
