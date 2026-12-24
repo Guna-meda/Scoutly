@@ -106,6 +106,12 @@ Plain words, for users and for Google OAuth verification. Send-only since 2026-1
   Callouts: placeholder, generic praise, no specifics, no clear ask, too long.
 - Standard line: About 60 to 90 words. One clear ask. Only facts you confirmed.
 
+## 6b. The clone challenge (`#challenge`)
+
+- H2: **Founders have met the Netflix clone.** Left: a sample founder's inbox full of the same practice projects, and one clone with a real detail. Right: the challenge, one real detail is enough (something they changed, someone who uses it, a problem they solved).
+- The owner asked for this (2026-12-24): be strict, say it kindly, with humour. The jokes are on the overused projects, never on the person, their college, grades or English.
+- It must match the backend's resume check (Scoutly-Backend ADR-0026): only clones with nothing of the person's own hold the emails. Real work told vaguely can still go ahead, so never say it is held.
+
 ## 7. You stay in control
 
 - H2: **You stay in control.**

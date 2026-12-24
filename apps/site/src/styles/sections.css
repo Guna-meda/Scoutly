@@ -402,6 +402,108 @@
   }
 }
 
+/* ---------- Clone challenge ---------- */
+.challenge-label {
+  margin: 0 0 12px;
+}
+.challenge-lead {
+  max-width: 36em;
+  margin: 16px 0 0;
+}
+.challenge-grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 32px;
+}
+.inbox {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--outline);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+.inbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+}
+.inbox-head .control-title {
+  margin: 0;
+}
+.inbox-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.inbox-row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: var(--outline);
+}
+.inbox-row .pill {
+  flex: none;
+}
+.inbox-winner {
+  background: var(--beat-4);
+}
+.inbox-subject,
+.inbox-preview {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.inbox-subject {
+  font-weight: 700;
+}
+.challenge-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: var(--outline);
+  border-radius: var(--r-l);
+  background: var(--beat-1);
+}
+.challenge-card > * {
+  margin: 0;
+}
+.challenge-ways {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+.challenge-ways li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.challenge-ways svg {
+  flex: none;
+}
+@media (min-width: 1024px) {
+  .challenge-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .challenge-card {
+    padding: 28px;
+  }
+}
+
 /* ---------- Control ---------- */
 .control-grid {
   display: grid;

@@ -3,6 +3,7 @@ import { faq, flags, hero } from '@content/en';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   AboutSection,
+  ChallengeSection,
   ControlSection,
   EmailSection,
   FaqSection,
@@ -35,6 +36,7 @@ export default function HomePage() {
       <TeamsSection />
       <FindSection />
       <EmailSection />
+      <ChallengeSection />
       <ControlSection />
       {flags.pricing ? <PricingSection /> : null}
       <FaqSection />

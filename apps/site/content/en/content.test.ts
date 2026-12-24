@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CONTACT_EMAIL, SUPPORT_EMAIL } from './contact';
 import {
   about,
+  challenge,
   control,
   dataDeletionPage,
   faq,
@@ -138,6 +139,11 @@ describe('content', () => {
   });
   it('contact page shows a phone number', () => {
     expect(JSON.stringify(contactPage)).toContain('+91 89045 69559');
+  });
+  it('the clone challenge says how to pass, and never judges college, grades or English', () => {
+    expect(challenge.ways).toHaveLength(3);
+    expect(challenge.rule).toContain('only clones');
+    expect(challenge.fair).toContain('college, grades and English are never part of this');
   });
   it('footer links the contact page', () => {
     const hrefs = footer.legalLinks.map((l) => l.href);
