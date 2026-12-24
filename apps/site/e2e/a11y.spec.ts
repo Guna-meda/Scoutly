@@ -25,6 +25,10 @@ for (const route of routes) {
         const response = await page.goto(route.path);
         expect(response?.status()).toBe(route.status ?? 200);
 
+        // The size label on the home page fades in once at load; measured halfway, its contrast is not the real one.
+        const frame = page.locator('.ts-frame');
+        if (await frame.count()) await expect(frame).toHaveCSS('opacity', '1');
+
         const results = await new AxeBuilder({ page })
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
           .analyze();

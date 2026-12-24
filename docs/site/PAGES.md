@@ -10,7 +10,7 @@ Next.js App Router, TypeScript strict, static prerender for every page by defaul
 | `/privacy` | Privacy policy | DPDP-aware, with a "Google user data" section (`#google-user-data`) |
 | `/terms` | Terms | |
 | `/refunds` | Refunds and cancellation | One-time plans, the refund rule, how to ask |
-| `/contact` | Contact | support@ and privacy@scoutlynow.in |
+| `/contact` | Contact | WhatsApp number, support@ and privacy@scoutlynow.in |
 | `/data-deletion` | Data deletion request | Form (email, what to delete). Same-origin, JSON only, honeypot, rate limits |
 | `/not-found` | 404 | Friendly, with a link home and the WhatsApp button |
 | `/sitemap.xml`, `/robots.txt` | Generated | Production indexable; staging `noindex` |
@@ -30,7 +30,7 @@ Since 2026-12-20 the site keeps only the pages Gmail verification needs (home, p
 8. **You stay in control**: six items, link to Privacy.
 9. **Pricing** (`#pricing`): three one-time plans, behind flag `pricing`, on.
 10. **FAQ**: 12 questions, `FAQPage` structured data.
-11. **Closing call (Chat on WhatsApp)**, then **How Scoutly uses your Gmail** (`#gmail`, with a body link to `/privacy#google-user-data`), then the footer.
+11. **Closing call (Chat on WhatsApp)**, then **How Scoutly uses your Gmail** (`#gmail`, with a body link to `/privacy#google-user-data`), then **About us** (`#about`), then the footer.
 
 Anchors: `#how-it-works` (stage), `#find`, `#email`, `#control`, `#faq`, `#join`.
 

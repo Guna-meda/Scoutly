@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { faq, flags, hero } from '@content/en';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
+  AboutSection,
   ControlSection,
   EmailSection,
   FaqSection,
@@ -39,6 +40,7 @@ export default function HomePage() {
       <FaqSection />
       <JoinSection />
       <GmailSection />
+      <AboutSection />
     </>
   );
 }

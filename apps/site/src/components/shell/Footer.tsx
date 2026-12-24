@@ -59,7 +59,9 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="footer-disclaimer">{footer.disclaimer}</p>
+        <p className="footer-disclaimer">
+          {footer.operatorLine} {footer.disclaimer}
+        </p>
       </Container>
     </footer>
   );

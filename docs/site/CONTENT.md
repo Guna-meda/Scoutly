@@ -124,6 +124,10 @@ Plain words, for users and for Google OAuth verification. Send-only since 2026-1
 - Payments are not live. Until they are, the section, `/refunds`, `/terms` and `/privacy` say paid plans are not open yet. Change those lines on the day payments open.
 - Refund rule (owner, 2026-12-23): full refund if no email was sent on the plan, or if the person paid but the plan did not start. Otherwise none.
 
+## 8b. About us (`#about`)
+
+- Who runs Scoutly (the legal name, exactly as registered with Cashfree) and what it does. Cashfree asks for this section, a phone number and an email address (`/contact`).
+
 ## 9. FAQ
 
 Reworked on 2026-12-03 at the owner's request: at most six questions, no placeholders. Do not add more. The LinkedIn question stays removed (its answer was false). Do not add back the earlier dropped ones (follow-up count, who it writes to, made-up claims, company types, email length, WhatsApp affiliation) without asking. The footer still carries the "not affiliated" line.
@@ -143,7 +147,7 @@ Reworked on 2026-12-03 at the owner's request: at most six questions, no placeho
 
 ## 11. Footer
 
-Legal links (Privacy, Terms, Refunds and cancellation, Contact, Data deletion request) · Contact `privacy@scoutlynow.in` · Language note: "English for now. More languages later." · Not affiliated with WhatsApp or Meta.
+Legal links (Privacy, Terms, Refunds and cancellation, Contact, Data deletion request) · Contact `privacy@scoutlynow.in` · Language note: "English for now. More languages later." · "Scoutly is operated by M I Gunavathi." (the legal name Cashfree checks for; keep it exact) · Not affiliated with WhatsApp or Meta.
 
 ## Placeholder list
 

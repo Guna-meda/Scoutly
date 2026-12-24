@@ -10,7 +10,7 @@ export function LegalPage({ doc, children }: { doc: LegalDoc; children?: ReactNo
     <Section as="div" className="legal">
       <H2 as="h1">{doc.title}</H2>
       <Body as="p" className="legal-meta">
-        {legalCommon.effectiveLabel}: {legalCommon.effective}
+        {legalCommon.effectiveLabel}: {doc.effective ?? legalCommon.effective}
       </Body>
       <BodyL as="p" className="legal-intro">
         {doc.intro}

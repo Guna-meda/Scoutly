@@ -19,5 +19,14 @@ export function whatsappLink(raw: string | undefined): string | null {
   return n ? `https://wa.me/${n}?text=${encodeURIComponent(WHATSAPP_GREETING)}` : null;
 }
 
+/** The number as people read it: +91 89045 69559 for an Indian mobile, +digits for any other. */
+export function formatNumber(digits: string): string {
+  return digits.replace(/^91(\d{5})(\d{5})$/, '91 $1 $2').replace(/^/, '+');
+}
+
+export const WHATSAPP_DISPLAY = formatNumber(
+  whatsappNumber(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) ?? DEFAULT_WHATSAPP_NUMBER,
+);
+
 export const WHATSAPP_HREF =
   whatsappLink(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) ?? whatsappLink(DEFAULT_WHATSAPP_NUMBER);

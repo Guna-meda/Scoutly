@@ -60,6 +60,7 @@ export const footerSchema = z.object({
   contactLabel: nonEmpty,
   contactValue: nonEmpty,
   languageNote: nonEmpty,
+  operatorLine: nonEmpty,
   disclaimer: nonEmpty,
 });
 export type FooterContent = z.infer<typeof footerSchema>;

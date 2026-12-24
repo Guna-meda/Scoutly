@@ -1,5 +1,8 @@
 import { CONTACT_EMAIL } from './contact';
 
+/** The owner's legal name exactly as registered with Cashfree, which checks that the site shows it. */
+export const LEGAL_NAME = 'M I Gunavathi';
+
 /**
  * Facts the legal pages state (owner-supplied 2026-12-20, via the project coordinator).
  * Retention, deletion and processors match the backend's docs/PRIVACY_NOTICE.md and docs/DEPLOYMENT.md.

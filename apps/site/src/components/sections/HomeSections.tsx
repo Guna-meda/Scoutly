@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import {
+  about,
   control,
   emailCompare,
   faq,
@@ -196,6 +197,24 @@ export function PricingSection() {
       <Body as="p" className="control-link">
         <Link href={pricing.linkHref} className="footer-link">
           {pricing.linkText}
+        </Link>
+      </Body>
+    </Section>
+  );
+}
+
+export function AboutSection() {
+  return (
+    <Section id="about" labelledBy="about-h">
+      <H2 id="about-h">{about.heading}</H2>
+      {about.body.map((p) => (
+        <BodyL as="p" key={p}>
+          {p}
+        </BodyL>
+      ))}
+      <Body as="p" className="control-link">
+        <Link href={about.linkHref} className="footer-link">
+          {about.linkText}
         </Link>
       </Body>
     </Section>

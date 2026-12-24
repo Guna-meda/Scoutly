@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CONTACT_EMAIL, SUPPORT_EMAIL } from './contact';
 import {
+  about,
   control,
   dataDeletionPage,
   faq,
@@ -125,6 +126,18 @@ describe('content', () => {
     const hrefs = contactPage.sections.flatMap((s) => s.links ?? []).map((l) => l.href);
     expect(hrefs).toContain(`mailto:${SUPPORT_EMAIL}`);
     expect(hrefs).toContain(`mailto:${CONTACT_EMAIL}`);
+  });
+  it('footer names the legal operator exactly as registered with the payment provider', () => {
+    for (const text of [
+      footer.operatorLine,
+      about.body[0],
+      JSON.stringify(refunds),
+      JSON.stringify(terms),
+    ])
+      expect(text).toContain('M I Gunavathi');
+  });
+  it('contact page shows a phone number', () => {
+    expect(JSON.stringify(contactPage)).toContain('+91 89045 69559');
   });
   it('footer links the contact page', () => {
     const hrefs = footer.legalLinks.map((l) => l.href);

@@ -1,4 +1,4 @@
-import { LEGAL_FACTS } from './legal-facts';
+import { LEGAL_FACTS, LEGAL_NAME } from './legal-facts';
 
 /** Home page copy beyond the hero and stage. Source: docs/site/CONTENT.md sections 1 to 10. */
 
@@ -145,6 +145,16 @@ export const pricing = {
   note: 'Paid plans are not open yet, so there is nothing to buy today. These are the prices they will open with. Nothing renews on its own.',
   linkText: 'Read about refunds and cancellation',
   linkHref: '/refunds',
+} as const;
+
+export const about = {
+  heading: 'About us',
+  body: [
+    `Scoutly is run by ${LEGAL_NAME}, an individual in India.`,
+    'It is a talent agent on WhatsApp for people looking for work. It finds startups that fit you, drafts a short email to the right person there, and sends it from your own Gmail once you approve it.',
+  ],
+  linkText: 'Contact us',
+  linkHref: '/contact',
 } as const;
 
 export const faq = {

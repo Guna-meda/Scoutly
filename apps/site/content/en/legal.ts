@@ -1,5 +1,6 @@
 import { CONTACT_EMAIL, SUPPORT_EMAIL } from './contact';
-import { LEGAL_FACTS as F } from './legal-facts';
+import { LEGAL_FACTS as F, LEGAL_NAME } from './legal-facts';
+import { WHATSAPP_DISPLAY } from './whatsapp';
 
 /**
  * Plain-language drafts that describe only what the product does (docs/site/CONTENT.md).
@@ -22,6 +23,8 @@ export type LegalDoc = {
   title: string;
   description: string;
   intro: string;
+  /** When it differs from the shared effective date. */
+  effective?: string;
   sections: LegalSection[];
 };
 
@@ -182,6 +185,7 @@ export const privacy: LegalDoc = {
 
 export const terms: LegalDoc = {
   title: 'Terms',
+  effective: '24 December 2026',
   description: 'The terms for using Scoutly.',
   intro: 'These terms describe how Scoutly works and what we expect from each other.',
   sections: [
@@ -222,7 +226,10 @@ export const terms: LegalDoc = {
     },
     {
       heading: 'The legal details',
-      paragraphs: [`Operator: ${F.operator}.`, `Governing law: ${F.governingLaw}.`],
+      paragraphs: [
+        `Operator: ${LEGAL_NAME}, an individual in India.`,
+        `Governing law: ${F.governingLaw}.`,
+      ],
     },
   ],
 };
@@ -230,6 +237,7 @@ export const terms: LegalDoc = {
 /** Refund rule agreed by the owner on 2026-12-23. Do not change it without asking. */
 export const refunds: LegalDoc = {
   title: 'Refunds and cancellation',
+  effective: '24 December 2026',
   description: 'How paid plans, cancellation and refunds work at Scoutly.',
   intro:
     'Paid plans are not open yet, and nothing is charged today. This page explains how they will work when they open.',
@@ -270,13 +278,14 @@ export const refunds: LegalDoc = {
     },
     {
       heading: 'Who runs Scoutly',
-      paragraphs: [`Operator: ${F.operator}.`],
+      paragraphs: [`Operator: ${LEGAL_NAME}, an individual in India.`],
     },
   ],
 };
 
 export const contactPage: LegalDoc = {
   title: 'Contact',
+  effective: '24 December 2026',
   description: 'How to reach the people behind Scoutly.',
   intro: 'Write to the address that fits, and we will reply by email.',
   sections: [
@@ -296,12 +305,15 @@ export const contactPage: LegalDoc = {
       ],
     },
     {
-      heading: 'On WhatsApp',
-      paragraphs: ['For anything about a draft or an email, just message Scoutly in your chat.'],
+      heading: 'Phone and WhatsApp',
+      paragraphs: [
+        `Message us on WhatsApp at ${WHATSAPP_DISPLAY}.`,
+        'For anything about a draft or an email, just message Scoutly in your chat.',
+      ],
     },
     {
       heading: 'Who runs Scoutly',
-      paragraphs: [`Operator: ${F.operator}.`],
+      paragraphs: [`Operator: ${LEGAL_NAME}, an individual in India.`],
     },
   ],
 };
