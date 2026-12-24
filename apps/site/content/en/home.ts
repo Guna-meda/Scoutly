@@ -98,7 +98,7 @@ export const challenge = {
   passed: 'New!',
   clones: [
     { subject: 'My Netflix clone', preview: 'Like Netflix, minus the shows.' },
-    { subject: 'My Netflix clone (dark mode)', preview: 'Still no shows. Harder to see.' },
+    { subject: 'My calculator app', preview: 'Two plus two is still four.' },
     { subject: 'My to-do app', preview: 'Task one: build a to-do app.' },
     { subject: 'My weather app', preview: 'You also have a window.' },
     { subject: 'Food app redesign', preview: 'Same biryani, rounder buttons.' },
