@@ -156,7 +156,7 @@ describe('content', () => {
     ]);
     expect(all).not.toContain('«PH:');
     expect(all).not.toMatch(/lawyer|pending .*review|draft, pending/i);
-    expect(legalCommon.effective).toBe('20 December 2026');
+    expect(legalCommon.effective).toBe('23 December 2026');
   });
   it('footer links only the pages that exist', () => {
     expect(footer.legalLinks.map((l) => l.href)).toEqual([

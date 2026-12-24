@@ -121,13 +121,12 @@ Plain words, for users and for Google OAuth verification. Send-only since 2026-1
 ## 8. Pricing (flag `pricing`, on)
 
 - Owner's prices (2026-12-23): ₹29 for 1 day, ₹129 for 7 days, ₹299 for 30 days, one-time, up to 3 emails a day. Free until sending. They must match `PASS_*_INR` in the backend.
-- Payments are not live. Until they are, the section, `/refunds` and `/terms` say paid plans are not open yet. Change those lines on the day payments open.
+- Payments are not live. Until they are, the section, `/refunds`, `/terms` and `/privacy` say paid plans are not open yet. Change those lines on the day payments open.
 - Refund rule (owner, 2026-12-23): full refund if no email was sent on the plan, or if the person paid but the plan did not start. Otherwise none.
 
 ## 8b. About us (`#about`)
 
 - Who runs Scoutly (the legal name, exactly as registered with Cashfree) and what it does. Cashfree asks for this section, a phone number and an email address (`/contact`).
-- The privacy page does not mention payments yet: that text waits in its own pull request for Google's Gmail approval.
 
 ## 9. FAQ
 

@@ -55,6 +55,7 @@ export const privacy: LegalDoc = {
         'What you send us on WhatsApp: your resume, your messages and the work details you confirm.',
         'Your email address and the Gmail connection you approve, so emails can go from your own account.',
         'Links you share, such as a portfolio or LinkedIn page: we read the public details on that page to build your profile.',
+        'Once paid plans open, if you buy one: the plan, the amount, the date and the payment reference. You pay on a page of Cashfree, our payment provider. We give Cashfree your phone number and the amount, and we never see your card, bank or UPI details.',
       ],
     },
     {
@@ -157,7 +158,10 @@ export const privacy: LegalDoc = {
     },
     {
       heading: 'How long we keep it',
-      paragraphs: [`Retention: ${F.retention}.`],
+      paragraphs: [
+        `Retention: ${F.retention}.`,
+        'If you delete your data, we keep the record of a payment (plan, amount, date and payment reference) without your number or anything else that names you.',
+      ],
     },
     {
       heading: 'Your choices',
