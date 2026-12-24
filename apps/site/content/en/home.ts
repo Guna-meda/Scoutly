@@ -92,16 +92,16 @@ export const emailCompare = {
 export const challenge = {
   label: 'The inbox challenge',
   heading: 'Founders have met the to-do app.',
-  lead: 'And the weather app, and the library system. All great practice, so keep them. They just look the same from inside an inbox.',
+  lead: 'And the chat app, and the library system. All great practice, so keep them. They just look the same from inside an inbox.',
   inboxTitle: "A founder's inbox",
   seen: 'Seen it',
   passed: 'New!',
   clones: [
-    { subject: 'My to-do app', preview: 'Task one: build a to-do app.' },
+    { subject: 'My to-do app', preview: 'Buy milk: pending since the demo.' },
     { subject: 'Library management system', preview: 'Now managing zero books.' },
     { subject: 'My tic-tac-toe game', preview: 'It was a draw. Again.' },
-    { subject: 'My weather app', preview: 'You also have a window.' },
-    { subject: 'Food app redesign', preview: 'Same biryani, rounder buttons.' },
+    { subject: 'My chat app', preview: 'Two users. Both are me.' },
+    { subject: 'Sales dashboard', preview: 'Sales are up. The shop is not real.' },
   ],
   winner: {
     subject: 'I built this. It has real users.',
