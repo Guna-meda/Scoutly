@@ -423,6 +423,12 @@
 .control-card p {
   margin: 0;
 }
+.control-card .pricing-price {
+  margin: 0 0 8px;
+  font-size: var(--text-h2);
+  font-weight: var(--weight-h3);
+  line-height: 1.1;
+}
 .control-note {
   margin-top: 8px !important;
 }

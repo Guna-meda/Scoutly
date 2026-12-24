@@ -1,4 +1,3 @@
-import { ph } from './ph';
 import { LEGAL_FACTS } from './legal-facts';
 
 /** Home page copy beyond the hero and stage. Source: docs/site/CONTENT.md sections 1 to 10. */
@@ -129,11 +128,23 @@ export const gmail = {
   linkHref: '/privacy#google-user-data',
 } as const;
 
+/**
+ * Prices are the owner's (2026-12-23) and must match PASS_*_INR in the backend.
+ * Payments are not live yet. When they are, change `note` and the intro of the refunds page.
+ */
 export const pricing = {
-  heading: ph('pricing_headline'),
-  plans: ph('pricing_plans'),
-  price: ph('pricing_price_inr'),
-  note: ph('pricing_note'),
+  heading: 'Free to try. Pay only to send.',
+  intro:
+    'Chatting, finding startups, drafting emails and connecting Gmail are free. A plan lets Scoutly send the emails you approve.',
+  plans: [
+    { name: '1 day', price: '₹29' },
+    { name: '7 days', price: '₹129' },
+    { name: '30 days', price: '₹299' },
+  ],
+  planNote: 'One-time payment. Up to 3 emails a day.',
+  note: 'Paid plans are not open yet, so there is nothing to buy today. These are the prices they will open with. Nothing renews on its own.',
+  linkText: 'Read about refunds and cancellation',
+  linkHref: '/refunds',
 } as const;
 
 export const faq = {

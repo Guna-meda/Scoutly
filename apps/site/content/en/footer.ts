@@ -8,6 +8,7 @@ export const footer = footerSchema.parse({
   exploreLabel: 'Explore',
   exploreLinks: [
     { label: 'How it works', href: '/#how-it-works' },
+    { label: 'Pricing', href: '/#pricing' },
     { label: 'Frequently asked questions', href: '/#faq' },
     { label: 'Chat on WhatsApp', href: WHATSAPP_HREF ?? '/#join' },
   ],
@@ -15,6 +16,7 @@ export const footer = footerSchema.parse({
   legalLinks: [
     { label: 'Privacy', href: '/privacy' },
     { label: 'Terms', href: '/terms' },
+    { label: 'Refunds and cancellation', href: '/refunds' },
     { label: 'Contact', href: '/contact' },
     { label: 'Data deletion request', href: '/data-deletion' },
   ],
