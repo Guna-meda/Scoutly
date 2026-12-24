@@ -104,8 +104,8 @@ export const challenge = {
     { subject: 'Food app redesign', preview: 'Same biryani, rounder buttons.' },
   ],
   winner: {
-    subject: 'My Netflix clone, with a watch party',
-    preview: 'My cousins in two cities use it to pause for snacks together.',
+    subject: 'I built this. It has real users.',
+    preview: 'My whole hostel books its laundry slots on it.',
   },
   cardTitle: 'Your challenge: one real detail.',
   cardLead: 'Just one. Any of these will do:',
