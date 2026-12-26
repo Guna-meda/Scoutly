@@ -168,18 +168,41 @@ export const gmail = {
  * Payments are not live yet. When they are, change `note` and the intro of the refunds page.
  */
 export const pricing = {
-  heading: 'Free to try. Pay only to send.',
+  heading: 'Pricing',
+  description: 'What Scoutly costs: ₹29 for 1 day, ₹129 for 7 days or ₹299 for 30 days of sending.',
   intro:
-    'Chatting, finding startups, drafting emails and connecting Gmail are free. A plan lets Scoutly send the emails you approve.',
+    'Free to try. Pay only to send. Chatting, finding startups, drafting emails and connecting Gmail are free. A sending plan lets Scoutly send the emails you approve.',
   plans: [
-    { name: '1 day', price: '₹29' },
-    { name: '7 days', price: '₹129' },
-    { name: '30 days', price: '₹299' },
+    { name: 'Sending plan, 1 day', price: '₹29' },
+    { name: 'Sending plan, 7 days', price: '₹129' },
+    { name: 'Sending plan, 30 days', price: '₹299' },
   ],
   planNote: 'One-time payment. Up to 3 emails a day.',
-  note: 'Paid plans are not open yet, so there is nothing to buy today. These are the prices they will open with. Nothing renews on its own.',
+  note: 'Paid plans are not open yet: we start taking payments once our payment provider has approved us. These are the full prices, in Indian rupees. Nothing renews on its own.',
   linkText: 'Read about refunds and cancellation',
   linkHref: '/refunds',
+  pageLinkText: 'See the pricing page',
+  pageLinkHref: '/pricing',
+  details: [
+    {
+      heading: 'What is free (₹0)',
+      bullets: [
+        'Chatting with Scoutly on WhatsApp.',
+        'Finding startups that fit you, and the right person to write to.',
+        'Drafting your emails and changing them.',
+        'Connecting your Gmail.',
+      ],
+    },
+    {
+      heading: 'What a sending plan includes',
+      bullets: [
+        'Sending the emails you approve from your own Gmail, up to 3 a day.',
+        'Sending the follow-ups you approve, at most two for each email. They count towards the 3 a day.',
+        'Emails go out on weekdays between 9:00 and 18:00.',
+        'Every plan includes the same things. Only the number of days is different.',
+      ],
+    },
+  ],
 } as const;
 
 export const about = {

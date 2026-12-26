@@ -43,9 +43,10 @@ describe('content', () => {
     expect(global.ctaHref).toBe('https://wa.me/918904569559?text=Hi%20Scoutly'); // default bot number
     expect(hero.h1).toBe('We find startups that fit you. We write the email. You click SEND.');
   });
-  it('nav lists the three items in order, Contact is a mailto link', () => {
+  it('nav lists the four items in order, Contact is a mailto link', () => {
     expect(nav.items).toEqual([
       { label: 'How it works', href: '/#how-it-works' },
+      { label: 'Pricing', href: '/pricing' },
       { label: 'FAQ', href: '/#faq' },
       { label: 'Contact', href: `mailto:${CONTACT_EMAIL}` },
     ]);
@@ -106,9 +107,9 @@ describe('content', () => {
   });
   it('pricing shows the agreed plans and says they cannot be bought yet', () => {
     expect(pricing.plans.map((p) => `${p.name} ${p.price}`)).toEqual([
-      '1 day ₹29',
-      '7 days ₹129',
-      '30 days ₹299',
+      'Sending plan, 1 day ₹29',
+      'Sending plan, 7 days ₹129',
+      'Sending plan, 30 days ₹299',
     ]);
     expect(pricing.planNote).toContain('Up to 3 emails a day');
     for (const text of [pricing.note, refunds.intro]) {

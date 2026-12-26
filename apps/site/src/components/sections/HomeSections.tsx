@@ -237,15 +237,14 @@ export function GmailSection() {
   );
 }
 
-export function PricingSection() {
+/** The three plans with their prices, on the home page and on /pricing. */
+export function PricingPlans({ headingAs }: { headingAs: 'h2' | 'h3' }) {
   return (
-    <Section id="pricing" labelledBy="pricing-h">
-      <H2 id="pricing-h">{pricing.heading}</H2>
-      <BodyL as="p">{pricing.intro}</BodyL>
+    <>
       <ul className="control-grid">
         {pricing.plans.map((plan) => (
           <li key={plan.name} className="control-card">
-            <H3 as="h3" className="control-title">
+            <H3 as={headingAs} className="control-title">
               {plan.name}
             </H3>
             <p className="pricing-price">{plan.price}</p>
@@ -256,9 +255,19 @@ export function PricingSection() {
       <Body as="p" className="control-link">
         {pricing.note}
       </Body>
+    </>
+  );
+}
+
+export function PricingSection() {
+  return (
+    <Section id="pricing" labelledBy="pricing-h">
+      <H2 id="pricing-h">{pricing.heading}</H2>
+      <BodyL as="p">{pricing.intro}</BodyL>
+      <PricingPlans headingAs="h3" />
       <Body as="p" className="control-link">
-        <Link href={pricing.linkHref} className="footer-link">
-          {pricing.linkText}
+        <Link href={pricing.pageLinkHref} className="footer-link">
+          {pricing.pageLinkText}
         </Link>
       </Body>
     </Section>

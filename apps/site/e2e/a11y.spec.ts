@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test';
 const routes = [
   { name: 'home', path: '/' },
   { name: 'styleguide', path: '/styleguide' },
+  { name: 'pricing', path: '/pricing' },
   { name: 'privacy', path: '/privacy' },
   { name: 'terms', path: '/terms' },
   { name: 'refunds', path: '/refunds' },

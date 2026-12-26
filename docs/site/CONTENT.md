@@ -124,8 +124,9 @@ Plain words, for users and for Google OAuth verification. Send-only since 2026-1
   6. **Nothing invented.** Every claim comes from facts you confirmed.
 - Link: Read the privacy page
 
-## 8. Pricing (flag `pricing`, on)
+## 8. Pricing (`/pricing`, and the home section behind flag `pricing`, on)
 
+- Cashfree's review (2026-12-24) did not find the prices when they were only a home section. Keep the own page, the menu link and the word "plan" next to each price.
 - Owner's prices (2026-12-23): ₹29 for 1 day, ₹129 for 7 days, ₹299 for 30 days, one-time, up to 3 emails a day. Free until sending. They must match `PASS_*_INR` in the backend.
 - Payments are not live. Until they are, the section, `/refunds`, `/terms` and `/privacy` say paid plans are not open yet. Change those lines on the day payments open.
 - Refund rule (owner, 2026-12-23): full refund if no email was sent on the plan, or if the person paid but the plan did not start. Otherwise none.
