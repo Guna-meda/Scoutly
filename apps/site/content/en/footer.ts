@@ -10,7 +10,7 @@ export const footer = footerSchema.parse({
   exploreLinks: [
     { label: 'How it works', href: '/#how-it-works' },
     { label: 'About us', href: '/#about' },
-    { label: 'Pricing', href: '/#pricing' },
+    { label: 'Pricing', href: '/pricing' },
     { label: 'Frequently asked questions', href: '/#faq' },
     { label: 'Chat on WhatsApp', href: WHATSAPP_HREF ?? '/#join' },
   ],

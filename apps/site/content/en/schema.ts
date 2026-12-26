@@ -31,6 +31,7 @@ export const globalSchema = z.object({
   secondaryButton: nonEmpty,
   nav: z.object({
     howItWorks: nonEmpty,
+    pricing: nonEmpty,
     faq: nonEmpty,
     contact: nonEmpty,
   }),

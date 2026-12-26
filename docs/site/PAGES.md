@@ -9,6 +9,7 @@ Next.js App Router, TypeScript strict, static prerender for every page by defaul
 | `/` | Home | Sections 1 to 11 below |
 | `/privacy` | Privacy policy | DPDP-aware, with a "Google user data" section (`#google-user-data`) |
 | `/terms` | Terms | |
+| `/pricing` | Pricing | The three plans, what is free, what a plan includes. In the top menu and the footer |
 | `/refunds` | Refunds and cancellation | One-time plans, the refund rule, how to ask |
 | `/contact` | Contact | WhatsApp number, support@ and privacy@scoutlynow.in |
 | `/data-deletion` | Data deletion request | Form (email, what to delete). Same-origin, JSON only, honeypot, rate limits |

@@ -9,6 +9,7 @@ export const global = globalSchema.parse({
   secondaryButton: 'Chat on WhatsApp',
   nav: {
     howItWorks: 'How it works',
+    pricing: 'Pricing',
     faq: 'FAQ',
     contact: 'Contact',
   },

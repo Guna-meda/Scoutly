@@ -6,6 +6,7 @@ export function isStyleguideEnabled(env: string | undefined): boolean {
 /** Public pages for sitemap.xml. /styleguide is never listed. */
 export const sitemapPaths = [
   '/',
+  '/pricing',
   '/privacy',
   '/terms',
   '/refunds',
